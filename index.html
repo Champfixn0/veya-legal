@@ -14,7 +14,11 @@ body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 -apple-sy
 header { position:sticky; top:0; z-index:2; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
 .bar { max-width:760px; margin:0 auto; display:flex; align-items:center; gap:16px; padding:12px max(20px, env(safe-area-inset-left)); flex-wrap:wrap; }
 .brand { font:700 19px/1 "SF Pro Rounded", ui-rounded, -apple-system, sans-serif; letter-spacing:-.01em; color:var(--fg); text-decoration:none; }
-.brand span { color:var(--accent); }
+.brand { display:flex; align-items:center; }
+.mark-small img { display:block; height:34px; width:auto; }
+.hero { display:flex; flex-direction:column; align-items:center; text-align:center; gap:2px; padding:18px 0 22px; }
+.mark-hero img { display:block; width:min(280px, 66vw); height:auto; }
+.slogan { font:600 18px/1.3 "SF Pro Rounded", ui-rounded, -apple-system, sans-serif; color:var(--muted); margin:0; max-width:none; }
 nav { display:flex; gap:6px; margin-left:auto; }
 nav a { color:var(--fg); text-decoration:none; font-size:14px; font-weight:500; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--surface); }
 nav a:hover, nav a:focus-visible { border-color:var(--accent); color:var(--accent); outline:none; }
@@ -37,12 +41,16 @@ footer { max-width:760px; margin:0 auto; padding:24px max(20px, env(safe-area-in
 <body>
 <header>
   <div class="bar">
-    <a class="brand" href="#top">Veya<span>.</span></a>
+    <a class="brand" href="#top" aria-label="Veya, back to top"><picture class="mark-small"><source srcset="wordmark-dark.png" media="(prefers-color-scheme: dark)"><img src="wordmark-light.png" alt="" width="640" height="261"></picture></a>
     <nav aria-label="Sections"><a href="#support">Support</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></nav>
   </div>
 </header>
 <main id="top">
-<p class="lead">Veya is a personal planning app for iPhone and iPad: reminders, lists, notes, trips and more, with friends and shared lists. See it. Make it happen.</p>
+<div class="hero">
+<picture class="mark-hero"><source srcset="wordmark-dark.png" media="(prefers-color-scheme: dark)"><img src="wordmark-light.png" alt="Veya" width="640" height="261"></picture>
+<p class="slogan">See it. Make it happen.</p>
+</div>
+<p class="lead">Veya is a personal planning app for iPhone and iPad: reminders, lists, notes, trips and more, with friends and shared lists.</p>
 <section id="support">
 <h2>Support</h2>
 <h3 id="support-contact">Contact us</h3>
