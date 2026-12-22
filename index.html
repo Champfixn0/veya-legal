@@ -4,87 +4,172 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Veya · Support, Terms and Privacy</title>
-<meta name="description" content="Support, Terms of Service and Privacy Policy for the Veya app for iPhone and iPad.">
+<meta name="description" content="Support, Terms of Service and Privacy Policy for the Veya app for iPhone, iPad and Apple Watch.">
+<meta name="theme-color" content="#faf5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171413" media="(prefers-color-scheme: dark)">
 <style>
-:root { --bg:#fbf8f5; --surface:#ffffff; --fg:#26221e; --muted:#6f675f; --line:#e9e1d9; --accent:#c8553d; color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --bg:#161412; --surface:#1f1c19; --fg:#eee8e2; --muted:#a59c93; --line:#332e29; --accent:#e9826a; color-scheme: dark; } }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Noto Sans Thai", sans-serif; -webkit-text-size-adjust:100%; }
-header { position:sticky; top:0; z-index:2; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
-.bar { max-width:760px; margin:0 auto; display:flex; align-items:center; gap:16px; padding:12px max(20px, env(safe-area-inset-left)); flex-wrap:wrap; }
-.brand { font:700 19px/1 "SF Pro Rounded", ui-rounded, -apple-system, sans-serif; letter-spacing:-.01em; color:var(--fg); text-decoration:none; }
-.brand { display:flex; align-items:center; }
-.mark-small img { display:block; height:34px; width:auto; }
-.hero { display:flex; flex-direction:column; align-items:center; text-align:center; gap:2px; padding:18px 0 22px; }
-.mark-hero img { display:block; width:min(280px, 66vw); height:auto; }
-.slogan { font:600 18px/1.3 "SF Pro Rounded", ui-rounded, -apple-system, sans-serif; color:var(--muted); margin:0; max-width:none; }
-nav { display:flex; gap:6px; margin-left:auto; }
-nav a { color:var(--fg); text-decoration:none; font-size:14px; font-weight:500; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--surface); }
-nav a:hover, nav a:focus-visible { border-color:var(--accent); color:var(--accent); outline:none; }
-main { max-width:760px; margin:0 auto; padding:28px max(20px, env(safe-area-inset-right)) 64px max(20px, env(safe-area-inset-left)); }
-.lead { color:var(--muted); margin:0 0 8px; }
-section { padding-top:20px; }
-section + section { margin-top:40px; border-top:1px solid var(--line); }
-h2 { font:700 30px/1.15 "SF Pro Rounded", ui-rounded, -apple-system, sans-serif; letter-spacing:-.015em; margin:12px 0 4px; }
-h3 { font-size:19px; line-height:1.3; margin:34px 0 8px; }
-h4 { font-size:16px; margin:22px 0 6px; }
-p, ul { margin:0 0 14px; max-width:68ch; }
-ul { padding-left:22px; }
-li { margin:4px 0; }
-.date { color:var(--muted); font-size:14px; margin-bottom:18px; }
-a { color:var(--accent); }
-footer { max-width:760px; margin:0 auto; padding:24px max(20px, env(safe-area-inset-left)) 48px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+:root { color-scheme: light dark;
+  --bg:light-dark(#faf5f0,#171413); --fg:light-dark(#2b211d,#f0e8e1); --muted:light-dark(#75665d,#ab9d93);
+  --line:light-dark(#e6dad0,#38302c); --card:light-dark(#fff,#221d1b); --accent:light-dark(#b23c2f,#f28b6c);
+  --apricot:#f4926a; --coral:#bd4033; --plum:#3b1512; --cream:#fff1e6;
+  --round:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN","Nunito",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --gutter:max(20px,4vw,env(safe-area-inset-left),env(safe-area-inset-right)); }
+* { box-sizing:border-box; min-width:0; }
+html.ready { scroll-behavior:smooth; } html { scroll-padding-top:84px; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.62 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Noto Sans Thai",system-ui,sans-serif; overflow-x:clip; }
+a { color:var(--accent); text-underline-offset:3px; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:8px; }
+.skip { position:absolute; left:-999px; } .skip:focus { left:16px; top:16px; z-index:9; background:var(--card); padding:12px 16px; }
+
+/* A floating capsule, like the app's own bars. */
+.bar { position:fixed; z-index:5; left:50%; bottom:max(18px,env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; gap:4px; padding:5px; border-radius:99px;
+  background:color-mix(in srgb,var(--card) 78%,transparent); -webkit-backdrop-filter:blur(18px) saturate(1.5); backdrop-filter:blur(18px) saturate(1.5); box-shadow:0 6px 24px #2a100c2e,0 0 0 1px #8a5c4a26; }
+.bar a { color:var(--fg); text-decoration:none; font:650 16px/1 var(--round); padding:14px 20px; border-radius:99px; transition:background .25s,color .25s; }
+.bar a[aria-current] { background:var(--coral); color:#fff; }
+
+.stage { position:relative; overflow:hidden; isolation:isolate; }
+.stage canvas { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
+.hero { height:max(640px,100svh); text-align:center; padding:clamp(48px,9svh,104px) var(--gutter) 0; }
+.mark { width:clamp(250px,34vw,440px); aspect-ratio:640/261; margin:0 auto; }
+.mark img { display:block; width:100%; height:100%; }
+.on .mark img { opacity:0; transform:scale(.9); }
+.on.puffed .mark img { opacity:var(--solid,1); transform:none; transition:transform .7s cubic-bezier(.3,1.7,.5,1); }
+.slogan { font:750 clamp(23px,2.6vw,34px)/1.15 var(--round); letter-spacing:-.015em; margin:10px 0 0; }
+.lead { max-width:46ch; margin:12px auto 0; color:var(--muted); text-wrap:balance; }
+
+/* Each part of the page opens on one flat colour that dissolves into the paper through its dots. */
+.open { scroll-margin-top:-84px; display:grid; align-items:center; min-height:max(480px,74svh); padding:130px var(--gutter); background:var(--field); color:var(--ink); --muted:var(--ink); }
+.open > div { width:100%; max-width:1120px; margin:0 auto; }
+.open .words { max-width:min(46%,520px); }
+.open h2 { font:850 clamp(44px,6.6vw,88px)/.98 var(--round); letter-spacing:-.035em; margin:0 0 18px; text-wrap:balance; }
+.open p { margin:0; font-size:19px; line-height:1.5; max-width:40ch; }
+.open .date { font:650 15px/1.4 var(--round); margin-top:20px; }
+#support { --field:var(--apricot); --ink:#3b130c; } #terms { --field:var(--coral); --ink:#fff4ec; } #privacy { --field:var(--plum); --ink:#ffe3d2; }
+
+.sheet { max-width:1120px; margin:auto; padding:56px var(--gutter) 90px; }
+.sheet.split { display:grid; grid-template-columns:250px minmax(0,1fr); gap:clamp(32px,6vw,88px); align-items:start; }
+.text > * { max-width:68ch; }
+h3 { font:750 23px/1.25 var(--round); letter-spacing:-.012em; margin:52px 0 10px; }
+h4 { font:700 17px/1.35 var(--round); margin:26px 0 6px; }
+.text > h3:first-child, .text > p:first-child { margin-top:0; }
+p,ul { margin:0 0 15px; } ul { padding:0; list-style:none; }
+li { position:relative; padding-left:24px; margin:9px 0; overflow-wrap:break-word; }
+li::before { content:""; position:absolute; left:4px; top:.62em; width:8px; height:8px; border-radius:50%; background:var(--apricot); }
+h3:target { animation:arrive 1.6s; } @keyframes arrive { 0%,40% { color:var(--accent); } }
+
+.toc { position:sticky; top:40px; max-height:calc(100vh - 140px); overflow-y:auto; overscroll-behavior:contain; font-size:15px; line-height:1.35; }
+.toc summary { display:none; }
+.toc a { display:grid; grid-template-columns:20px 1fr; gap:8px; align-items:center; color:var(--muted); text-decoration:none; padding:5px 0; }
+.toc a::before { content:""; width:14px; height:14px; border-radius:50%; background:var(--apricot); transform:scale(.36); justify-self:center; transition:transform .45s cubic-bezier(.3,1.6,.5,1),background .3s; }
+.toc a:hover::before { transform:scale(.62); }
+.toc a[aria-current] { color:var(--fg); font-weight:650; } .toc a[aria-current]::before { transform:none; background:var(--accent); }
+@media (min-width:900px) { .toc::details-content { content-visibility:visible; display:block; height:auto; } }
+
+.promise { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:28px 0 44px; max-width:none; padding:0; }
+.promise li { margin:0; padding:22px; border-radius:26px; background:var(--card); font-size:16px; line-height:1.45; }
+.promise li::before { content:none; }
+.promise svg { display:block; height:74px; width:auto; margin-bottom:14px; fill:var(--accent); }
+.promise li:nth-child(4),.promise li:nth-child(5) { grid-column:span 1; }
+@media (min-width:900px) { .promise { grid-template-columns:repeat(6,minmax(0,1fr)); } .promise li { grid-column:span 2; } .promise li:nth-child(n+4) { grid-column:span 3 !important; } }
+
+.help { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.help article { background:var(--card); border-radius:26px; padding:26px; } .help h3 { margin:0 0 8px; font-size:21px; } .help p { margin:0; }
+.help article:first-child { grid-column:1/-1; background:var(--apricot); color:#3b130c; } .help article:first-child a { color:inherit; font-weight:700; } .help article:first-child h3 { font-size:28px; }
+
+.help article:last-child:nth-child(even) { grid-column:1/-1; }
+
+.end { height:500px; text-align:center; padding:30px var(--gutter) 0; }
+.end p { font-size:15px; color:var(--muted); max-width:60ch; margin:0 auto; text-wrap:balance; }
+
+@media (max-width:899px) {
+  .sheet.split { display:block; padding-top:36px; }
+  .toc { position:static; max-height:none; margin-bottom:36px; background:var(--card); border-radius:22px; padding:4px 18px; font-size:16px; }
+  .toc summary { display:flex; justify-content:space-between; align-items:center; min-height:48px; cursor:pointer; font:700 17px/1.2 var(--round); list-style:none; }
+  .toc summary::-webkit-details-marker { display:none; } .toc summary::after { content:""; width:9px; height:9px; border:solid var(--accent); border-width:0 2.5px 2.5px 0; transform:rotate(45deg) translate(-3px,-3px); transition:transform .25s; } .toc[open] summary::after { transform:rotate(225deg) translate(-3px,-3px); }
+  .toc a { min-height:44px; } .toc[open] { padding-bottom:12px; }
+}
+@media (max-width:700px) {
+  .open { align-items:end; min-height:max(620px,92svh); padding:110px var(--gutter) 120px; } .open .words { max-width:none; } .open p { font-size:18px; }
+  .help,.promise { grid-template-columns:minmax(0,1fr); } .promise li { display:grid; grid-template-columns:92px 1fr; align-items:center; gap:16px; padding:18px; } .promise svg { height:auto; width:84px; margin:0 auto; max-height:64px; }
+}
+@media (prefers-reduced-motion:reduce) { html.ready { scroll-behavior:auto; } *,*::before { transition:none !important; animation:none !important; } }
+@media print { .bar,.stage canvas,.toc { display:none; } .open,.hero,.end { min-height:0; height:auto; padding:24px 0; background:none; color:#000; } .sheet.split { display:block; } }
 </style>
 </head>
 <body>
-<header>
-  <div class="bar">
-    <a class="brand" href="#top" aria-label="Veya, back to top"><picture class="mark-small"><source srcset="wordmark-dark.png" media="(prefers-color-scheme: dark)"><img src="wordmark-light.png" alt="" width="640" height="261"></picture></a>
-    <nav aria-label="Sections"><a href="#support">Support</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></nav>
-  </div>
+<a class="skip" href="#support">Skip to support</a>
+<nav class="bar" aria-label="Parts of this page"><a href="#support">Support</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></nav>
+
+<header class="stage hero" id="top" data-scene="veya">
+  <canvas aria-hidden="true"></canvas>
+  <h1 class="mark" style="margin-bottom:0"><picture><source srcset="wordmark-dark.png" media="(prefers-color-scheme: dark)"><img src="wordmark-light.png" alt="Veya" width="640" height="261"></picture></h1>
+  <p class="slogan">See it. Make it happen.</p>
+  <p class="lead">Help with Veya, the terms you agree to, and what happens to your information.</p>
 </header>
-<main id="top">
-<div class="hero">
-<picture class="mark-hero"><source srcset="wordmark-dark.png" media="(prefers-color-scheme: dark)"><img src="wordmark-light.png" alt="Veya" width="640" height="261"></picture>
-<p class="slogan">See it. Make it happen.</p>
-</div>
-<p class="lead">Veya is a personal planning app for iPhone and iPad: reminders, lists, notes, trips and more, with friends and shared lists.</p>
-<section id="support">
-<h2>Support</h2>
-<h3 id="support-contact">Contact us</h3>
-<p>Email <a href="mailto:veya.dailylife@gmail.com">veya.dailylife@gmail.com</a> with your question. Tell us which device you use (iPhone, iPad, or iPhone Duo) and what happened. A screenshot helps. Please don't send passwords or other private details.</p>
-<h3 id="support-delete">Delete your account</h3>
-<p>In Veya, open Profile, then Delete account. It removes your Veya data, your friends and sharing records, your username, and your account on Veya's server. You can export your data in Profile first. Deleting the app alone doesn't delete your account. Details are in the <a href="#privacy">Privacy Policy</a>.</p>
-<h3 id="support-signin">Stop using Sign in with Apple</h3>
-<p>On your iPhone, open Settings, tap your name, then Sign in with Apple, choose Veya, and tap Stop Using Apple ID. This doesn't delete your Apple ID.</p>
-<h3 id="support-sharing">Shared lists and notes</h3>
-<p>To see who has something you shared, change what they can do, or stop sharing, open the list or note and tap the people button at the top. To leave something a friend shared with you, use Leave in the same place.</p>
-<h3 id="support-privacy">Privacy requests</h3>
-<p>To ask for a copy of your data, a correction, or deletion, email us from any address and tell us your Veya @username. We may ask you to confirm the request from inside the app.</p>
+
+<main>
+<section aria-labelledby="h-support">
+  <div class="stage open" id="support" data-scene="chat"><canvas aria-hidden="true"></canvas><div><div class="words">
+    <h2 id="h-support">Support</h2><p>Write to us, or find your answer below.</p>
+  </div></div></div>
+  <div class="sheet"><div class="help"><article><h3 id="support-contact">Contact us</h3><p>Email <a href="mailto:veya.dailylife@gmail.com">veya.dailylife@gmail.com</a> with your question. Tell us which device you use (iPhone, iPhone Duo, iPad, or Apple Watch) and what happened. A screenshot helps. Please don't send passwords or other private details.</p></article>
+<article><h3 id="support-plans">Cancel or change a plan</h3><p>Apple handles payment. On your iPhone, open Settings, tap your name, then Subscriptions, and choose Veya. Deleting Veya or your account doesn't cancel a subscription. For a refund, ask Apple at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p></article>
+<article><h3 id="support-restore">Get your plan back</h3><p>On a new device, sign in with the same Apple Account, open the plans screen in Veya, and choose Restore purchases.</p></article>
+<article><h3 id="support-cloud">Turn cloud assistance off</h3><p>In Veya, open Profile, then Intelligence. New requests stop at once. Lists, reminders, and help on your device keep working.</p></article>
+<article><h3 id="support-delete">Delete your account</h3><p>In Veya, open Profile, then Delete account. It removes your Veya data, your friends and sharing records, your username, and your account on Veya's server. You can export your data in Profile first. Deleting the app alone doesn't delete your account. Details are in the <a href="#privacy">Privacy Policy</a>.</p></article>
+<article><h3 id="support-signin">Stop using Sign in with Apple</h3><p>On your iPhone, open Settings, tap your name, then Sign in with Apple, choose Veya, and tap Stop Using Apple ID. This doesn't delete your Apple ID.</p></article>
+<article><h3 id="support-sharing">Shared lists and notes</h3><p>To see who has something you shared, change what they can do, or stop sharing, open the list or note and tap the people button at the top. To leave something a friend shared with you, use Leave in the same place.</p></article>
+<article><h3 id="support-privacy">Privacy requests</h3><p>To ask for a copy of your data, a correction, or deletion, email us from any address and tell us your Veya @username. We may ask you to confirm the request from inside the app.</p></article></div></div>
 </section>
-<section id="terms">
-<h2>Terms of Service</h2>
-<p class="date">Effective date: 2026-11-14</p>
-<p>These Terms of Service ("Terms") govern your access to and use of the Veya mobile application for iPhone and iPad, and related services (the "Service"), operated by Thanaporn Puknoun ("Service Provider", "we", "us", or "our"). Veya was created by Vivittachai Prempree, who licenses it to the Service Provider to publish and operate.</p>
+<section aria-labelledby="h-terms">
+  <div class="stage open" id="terms" data-scene="page"><canvas aria-hidden="true"></canvas><div><div class="words">
+    <h2 id="h-terms">Terms of Service</h2><p>What you can expect from Veya, and what Veya asks of you.</p><p class="date">Effective date: 2026-12-22</p>
+  </div></div></div>
+  <div class="sheet split"><details class="toc"><summary>In these terms</summary><a href="#terms-1">The Service</a>
+<a href="#terms-2">Eligibility</a>
+<a href="#terms-3">Accounts and Sign-In</a>
+<a href="#terms-4">Public Usernames</a>
+<a href="#terms-5">Friends and Sharing</a>
+<a href="#terms-6">Your Content</a>
+<a href="#terms-7">AI Features</a>
+<a href="#terms-8">Subscriptions and Payments</a>
+<a href="#terms-9">Third-Party Services</a>
+<a href="#terms-10">Acceptable Use</a>
+<a href="#terms-11">Privacy</a>
+<a href="#terms-12">Intellectual Property</a>
+<a href="#terms-13">Disclaimer of Warranties</a>
+<a href="#terms-14">Limitation of Liability</a>
+<a href="#terms-15">Termination</a>
+<a href="#terms-16">Changes to the Service or Terms</a>
+<a href="#terms-17">Governing Law</a>
+<a href="#terms-18">Contact</a></details><div class="text"><p>These Terms of Service ("Terms") govern your access to and use of the Veya app for iPhone, iPad, and Apple Watch, and related services (the "Service"), operated by Thanaporn Puknoun ("Service Provider", "we", "us", or "our"). Veya was created by Vivittachai Prempree, who licenses it to the Service Provider to publish and operate.</p>
 <p>By downloading, accessing, or using Veya, you agree to these Terms and the Privacy Policy below. If you do not agree, do not use the Service.</p>
 <h3 id="terms-1">1. The Service</h3>
-<p>Veya is a personal planning app. Depending on your device and the permissions you allow, it may include reminders, lists, notes, trips, a wardrobe, calendar support, Apple Reminders, conversations, Quick Rem voice capture, photo and document understanding, a customizable mascot, friends and shared lists and notes with live collaboration, widgets, Live Activities, urgent alarms, Siri actions, optional iCloud sync, and optional cloud assistance.</p>
-<p>Veya is in a private beta. Access may require Sign in with Apple and an invite code. Some features work only on supported Apple hardware, and some stay on your device until you turn a cloud feature on.</p>
-<p>Veya may later be offered on a freemium basis. During this beta, plan cards are previews. They do not charge you and do not create a paid entitlement. Paid subscription plans, if offered later, will be sold through Apple’s App Store.</p>
+<p>Veya is a personal planning app. Depending on your device, your plan, and the permissions you allow, it may include:</p>
+<ul>
+  <li>Reminders, lists, routines, a daily plan, check-ins, and a focus timer</li>
+  <li>Notes with handwriting, drawings, recordings, a calculator, imported documents, and note lock</li>
+  <li>Trips, places, place reminders, and a wardrobe with Cleo, the stylist</li>
+  <li>Companions: Veya and Ceya, their outfits, and their voices</li>
+  <li>Conversations with the assistant, Quick Rem and Quick Set voice capture, and photo and document understanding</li>
+  <li>Calendar and Apple Reminders connections</li>
+  <li>Friends, and shared lists and notes with live collaboration</li>
+  <li>Widgets, Live Activities, urgent alarms, Siri and Shortcuts, an Apple Watch app, and saving to Veya from other apps with the share button</li>
+  <li>Optional iCloud sync and optional cloud assistance</li>
+</ul>
+<p>Veya needs Sign in with Apple. Some features work only on supported Apple hardware or in some languages and regions, and some stay on your device until you turn a cloud feature on.</p>
+<p>Veya has a free plan, called Basic, and paid plans sold through Apple’s App Store (section 8). Features may change as Veya improves. We may offer test versions through Apple’s TestFlight; those can have extra limits, such as an invite code, and purchases made in TestFlight are not charged.</p>
 <h3 id="terms-2">2. Eligibility</h3>
-<p>You must be at least 16 years old, or the higher minimum age required where you live, to use Veya.</p>
-<p>Cloud assistance in this beta is available only if you confirm that you are 18 or older. The current testing provider, Google Gemini, restricts both developer access and applications directed toward or likely to be accessed by people under 18. Running requests through a backend does not remove that restriction. The Gemini test cohort is restricted to adults; a confirmation alone does not establish provider eligibility for a broader audience. It is not Veya’s permanent age rule, and Veya does not ask for your date of birth or an identity document. If cloud processing moves to a different provider, or the processing changes in a material way, Veya will explain the change and ask you to consent again before sending new requests.</p>
+<p>You must be at least 16 years old, or the higher minimum age required where you live, to use Veya. If the law where you live treats you as a minor, you may use Veya, and buy a paid plan, only with the permission of a parent or guardian.</p>
+<p>Cloud assistance is only for adults. It turns on only after you confirm that you are 18 or older. Veya does not ask for your date of birth or an identity document.</p>
 <p>Veya is not an emergency, medical, legal, financial, food-safety, or repair service. AI suggestions can be wrong. A suggestion is not applied to your reminders, lists, calendar, or plans until you review it and the save succeeds.</p>
 <p>If you use Veya on behalf of another person, you represent that you have authority to accept these Terms for them.</p>
-<h3 id="terms-3">3. Accounts, Sign-In, and Invites</h3>
+<h3 id="terms-3">3. Accounts and Sign-In</h3>
 <p>Veya uses Sign in with Apple. You are responsible for maintaining control of your Apple ID and device.</p>
-<p>During the private beta, a valid invite may be required before the app opens for your account. Invite codes are personal. Do not sell, publish, or share them in order to bypass the beta.</p>
 <p>You agree to provide accurate information where requested and to use the Service only for lawful personal purposes.</p>
-<p>We may suspend or terminate access if we reasonably believe you have violated these Terms, abused the Service, misused an invite, or created a security or legal risk.</p>
+<p>We may suspend or terminate access if we reasonably believe you have violated these Terms, abused the Service, or created a security or legal risk.</p>
 <h3 id="terms-4">4. Public Usernames</h3>
-<p>If you create a public @username, that username, and the look of your Veya mascot, are visible to other Veya users and stored in a public iCloud directory, so that friends can find and add you. Reserving a username does not make your reminders, photos, trips, wardrobe, conversations, or Apple account public.</p>
+<p>If you create a public @username, that username, and the look of your companion (Veya, Ceya, or both), are visible to other Veya users and stored in a public iCloud directory, so that friends can find and add you. Reserving a username does not make your reminders, photos, trips, wardrobe, conversations, or Apple account public.</p>
 <p>You may not:</p>
 <ul>
   <li>Impersonate another person or brand</li>
@@ -104,27 +189,34 @@ footer { max-width:760px; margin:0 auto; padding:24px max(20px, env(safe-area-in
 </ul>
 <h3 id="terms-6">6. Your Content</h3>
 <p>You retain ownership of the content you create or upload in Veya, including reminders, lists, notes, photos, scans, voice memories, documents, conversations, and related materials ("Your Content").</p>
-<p>You grant us a limited license to host, store, process, transmit, and display Your Content only as needed to provide the features you use, including optional iCloud sync and cloud assistance you turn on. We do not use Your Content to train Veya’s own models. If you turn cloud assistance on, the provider’s terms govern what that provider may do with the content you send.</p>
-<p>You are responsible for Your Content. Do not upload or create content that is illegal, harmful, infringing, or that you do not have the right to use. Do not send sensitive, confidential, or personal information to cloud assistance unless you accept the provider’s terms.</p>
+<p>You grant us a limited license to host, store, process, transmit, and display Your Content only as needed to provide the features you use, including optional iCloud sync and cloud assistance you turn on. We do not use Your Content to train AI models. If you turn cloud assistance on, OpenAI processes the content you send for us, as section 7 and the Privacy Policy describe.</p>
+<p>You are responsible for Your Content. Do not upload or create content that is illegal, harmful, infringing, or that you do not have the right to use. Please do not send sensitive or confidential information, or other people’s personal information, to cloud assistance.</p>
 <h3 id="terms-7">7. AI Features</h3>
-<p>Veya uses on-device intelligence first when it is available. Lists, reminders, scans, and on-device help work without cloud assistance. Cloud assistance stays off until you turn it on.</p>
-<p>If you turn it on during this beta, Veya may send your question, nearby conversation, selected reminder, list, and scan text, relevant profile context such as your username or first name, and a voice clip when cloud transcription is used, through Veya’s backend hosted on Railway to Google Gemini. A resized photo is sent only if you also turn on photo understanding. Choosing a list cover or picking a photo does not send that photo.</p>
-<p>The current testing allowance is 20,000 tokens over a 24-hour period beginning with first charged use for the signed-in account, shared across cloud requests, including Quick Shot. It is a testing limit, not a paid plan, enforced by Veya’s backend. It does not create a paid entitlement. Intelligence in the app shows the remaining allowance and the reset time.</p>
-<p>AI outputs may be incomplete, inaccurate, or unsuitable for your situation. Review them before you rely on them or save them. Do not use AI features as a substitute for professional medical, legal, financial, safety, food-safety, or emergency advice. In an emergency, contact local emergency services.</p>
-<p>You can turn cloud assistance off in Profile → Intelligence. That withdraws consent, stops new requests, and cancels a request already underway when the connection allows it. A cancelled result is not applied. Turning it off does not erase information the provider has already received.</p>
+<p>Replies and suggestions from Veya, Ceya, and Cleo are written by AI, not by a person.</p>
+<p>Veya uses on-device intelligence first when it is available. Lists, reminders, notes, and on-device help work without cloud assistance. Cloud assistance stays off until you turn it on.</p>
+<p>If you turn it on, Veya sends what is needed to answer you through Veya’s server, hosted on Railway, to OpenAI. That can include your question and recent conversation, the names and details of your lists and reminders, saved memories, files, photos, or scans you ask about, your username or first name, your wardrobe when you ask Cleo, and a voice clip when cloud transcription is used. The full list is in section 9 of the Privacy Policy. Choosing a list cover or picking a photo does not send that photo.</p>
+<p>Each plan has a daily allowance for cloud assistance, counted over 24 hours from your first request and shared by every feature that uses it. The app shows what is left and when it resets. An allowance has no cash value, does not carry over to the next day, and cannot be moved to another account.</p>
+<p>AI outputs may be incomplete, inaccurate, or unsuitable for your situation, and other people may get similar ones. Review them before you rely on them or save them. Do not use AI features as a substitute for professional medical, legal, financial, safety, food-safety, or emergency advice. In an emergency, contact local emergency services.</p>
+<p>When you use cloud assistance, you also agree not to use it in ways that <a href="https://openai.com/policies/usage-policies/">OpenAI’s Usage Policies</a> forbid.</p>
+<p>You can turn cloud assistance off in Profile → Intelligence. That withdraws consent, stops new requests, and cancels a request already underway when the connection allows it. A cancelled result is not applied. Turning it off does not erase information OpenAI has already received.</p>
 <p>Some requests that ask for crisis help, abuse guidance, professional advice, or age-inappropriate help are answered on the device and are not uploaded.</p>
 <h3 id="terms-8">8. Subscriptions and Payments</h3>
-<p>Plan previews in the beta do not start a purchase and do not turn on a paid allowance.</p>
-<p>If paid plans become available:</p>
+<p>Basic is free. Veya Lite, Veya Plus, and Veya Pro are optional subscriptions, monthly or annual. The plans screen in the app shows what each one includes and its price in your currency before you buy.</p>
 <ul>
-  <li>Purchases will be processed by Apple through the App Store</li>
-  <li>Pricing, renewal, cancellation, and refunds will be handled under Apple’s terms and your App Store account settings</li>
-  <li>Subscriptions may auto-renew unless canceled according to Apple’s process</li>
-  <li>The price, duration, and feature allowance shown before purchase are the ones that apply</li>
+  <li><strong>Payment.</strong> Apple charges your Apple Account when you confirm the purchase. We never see your card or bank details.</li>
+  <li><strong>Renewal.</strong> A subscription renews by itself for the same period, at the price shown to you, until you cancel. Apple charges for the next period within 24 hours before the current one ends.</li>
+  <li><strong>Cancelling.</strong> Cancel at any time in Settings → your name → Subscriptions, at least 24 hours before the renewal date. You keep the plan until the period you paid for ends, and then Veya goes back to Basic. Deleting the app or your Veya account does not cancel a subscription.</li>
+  <li><strong>Free trial.</strong> When a free trial is offered, the plans screen says how long it is and who can use it. The subscription starts, and Apple charges you, when the trial ends, unless you cancel at least 24 hours before.</li>
+  <li><strong>Changing plans.</strong> Moving to a higher plan starts at once. Moving to a lower plan starts at the next renewal. Apple handles any credit.</li>
+  <li><strong>Refunds.</strong> Apple decides refunds for App Store purchases. Ask at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>. A refunded plan ends. This does not limit rights the law gives you.</li>
+  <li><strong>Price changes.</strong> If we change a price, Apple tells you first and asks for your agreement when its rules or the law require it.</li>
+  <li><strong>One account.</strong> A subscription works for one Veya account at a time. Restore purchases on the plans screen brings it back on a new device.</li>
+  <li><strong>When a plan ends.</strong> What you made stays yours. Features, outfits, and allowances that belong to a paid plan may stop working or become view-only until you subscribe again.</li>
 </ul>
+<p>We may give a Veya Lifetime key to selected people. A key works once, for one account. It has no cash value and may not be sold or passed on, and we may turn off a key that was sold, shared, or obtained unfairly.</p>
 <h3 id="terms-9">9. Third-Party Services</h3>
-<p>Veya relies on Apple services, including Sign in with Apple, iCloud, CloudKit, MapKit, Calendar, Reminders, notifications, Live Activities, widgets, Siri, alarms, speech recognition, and the App Store. When you enable cloud assistance, Veya sends the content described above through Veya’s backend hosted on Railway to Google Gemini.</p>
-<p>Your use of those services may also be subject to the third party’s terms and privacy policies. We are not responsible for third-party services we do not control. Cloud assistance may be unavailable in places where Gemini does not offer the service.</p>
+<p>Veya relies on Apple services, including Sign in with Apple, iCloud, CloudKit, Apple Maps, Calendar, Reminders, notifications, Live Activities, widgets, Siri, alarms, speech recognition, Apple Intelligence, and the App Store. Veya’s server is hosted on Railway. When you turn cloud assistance on, Veya sends the content described above through that server to OpenAI.</p>
+<p>Your use of those services may also be subject to the third party’s terms and privacy policies. We are not responsible for third-party services we do not control. Cloud assistance may be unavailable in places where OpenAI does not offer its service.</p>
 <h3 id="terms-10">10. Acceptable Use</h3>
 <p>You agree not to:</p>
 <ul>
@@ -132,7 +224,7 @@ footer { max-width:760px; margin:0 auto; padding:24px max(20px, env(safe-area-in
   <li>Attempt unauthorized access to accounts, systems, or data</li>
   <li>Use the Service for unlawful, harmful, or deceptive purposes</li>
   <li>Overload, scrape, or interfere with Apple services, CloudKit, or AI providers</li>
-  <li>Misuse cloud allowances, invite codes, or public usernames</li>
+  <li>Misuse cloud allowances, subscriptions, Lifetime keys, invite codes, or public usernames, or try to get paid features without paying for them</li>
   <li>Send unwanted, repeated, or deceptive friend requests or invites, or use friends and sharing to harass anyone</li>
   <li>Change a shared list or note you were given view-only access to, including by modifying the app or its network traffic</li>
   <li>Upload malware or infringing content</li>
@@ -141,7 +233,7 @@ footer { max-width:760px; margin:0 auto; padding:24px max(20px, env(safe-area-in
 <h3 id="terms-11">11. Privacy</h3>
 <p>Our collection and use of personal information is described in the Privacy Policy below. By using Veya, you also acknowledge that policy.</p>
 <h3 id="terms-12">12. Intellectual Property</h3>
-<p>Veya, including its name, mascot, design, software, and branding, was created by Vivittachai Prempree and is © 2026 Vivittachai Prempree. All rights reserved. The Service Provider publishes and operates Veya under a license from its creator. Third-party technology Veya uses, such as Apple's frameworks, belongs to its owners and is listed in the app under Profile → About Veya → Acknowledgements.</p>
+<p>Veya, including its name, its characters (Veya, Ceya, and Cleo), design, software, and branding, was created by Vivittachai Prempree and is © 2026 Vivittachai Prempree. All rights reserved. The Service Provider publishes and operates Veya under a license from its creator. Third-party technology Veya uses, such as Apple's frameworks, belongs to its owners and is listed in the app under Profile → About Veya → Acknowledgements.</p>
 <p>These Terms do not give you ownership of the Service. You receive a limited, personal, non-exclusive, non-transferable license to use Veya as permitted by these Terms and Apple’s App Store rules.</p>
 <h3 id="terms-13">13. Disclaimer of Warranties</h3>
 <p>To the maximum extent permitted by law, Veya is provided "as is" and "as available."</p>
@@ -156,7 +248,7 @@ footer { max-width:760px; margin:0 auto; padding:24px max(20px, env(safe-area-in
 </ul>
 <p>Nothing in these Terms limits rights that cannot be limited under applicable law, including mandatory consumer protections where you live.</p>
 <h3 id="terms-15">15. Termination</h3>
-<p>You may stop using Veya at any time. Profile includes Delete account, which is separate from Sign out, Clear data on this iPhone, and Delete all saved data. Delete account also removes your friend links, the invites you sent from this device, and your place on lists and notes others shared with you; lists and notes you shared stop being shared. Export is available before you delete. Deletion is described in the Privacy Policy. It does not delete your Apple ID, and it does not by itself delete items in Apple Calendar or Apple Reminders.</p>
+<p>You may stop using Veya at any time. Profile includes Delete account, which is separate from Sign out, Clear data on this iPhone, and Delete all saved data. Delete account also removes your friend links, the invites you sent from this device, and your place on lists and notes others shared with you; lists and notes you shared stop being shared. Export is available before you delete. Deletion is described in the Privacy Policy. It does not delete your Apple ID, it does not cancel an App Store subscription, and it does not by itself delete items in Apple Calendar or Apple Reminders.</p>
 <p>We may suspend or end access to the Service if required by law, if the Service is discontinued, or if you violate these Terms.</p>
 <p>Provisions that by their nature should survive termination will survive, including ownership, disclaimers, limitations of liability, and dispute terms.</p>
 <h3 id="terms-16">16. Changes to the Service or Terms</h3>
@@ -167,36 +259,72 @@ footer { max-width:760px; margin:0 auto; padding:24px max(20px, env(safe-area-in
 <h3 id="terms-18">18. Contact</h3>
 <p>Questions about these Terms:</p>
 <p>Thanaporn Puknoun<br>
-Email: <a href="mailto:veya.dailylife@gmail.com">veya.dailylife@gmail.com</a></p>
+Email: <a href="mailto:veya.dailylife@gmail.com">veya.dailylife@gmail.com</a></p></div></div>
 </section>
-<section id="privacy">
-<h2>Privacy Policy</h2>
-<p class="date">Effective date: 2026-11-14</p>
-<p>This Privacy Policy applies to the Veya mobile application for iPhone and iPad, and related services, operated by Thanaporn Puknoun ("Service Provider", "we", "us", or "our"). The Service Provider is the data controller for the personal data described here. Veya was created by Vivittachai Prempree.</p>
-<p>Veya helps you plan daily life with reminders, lists, notes, trips, a wardrobe, conversations, photo and document understanding, voice, calendar support, friends and shared lists and notes, and optional cloud features. The current release is a private beta. Core planning features work on your device. Paid subscription plans are not on sale. Plan previews in the app do not charge a payment.</p>
+<section aria-labelledby="h-privacy">
+  <div class="stage open" id="privacy" data-scene="lock"><canvas aria-hidden="true"></canvas><div><div class="words">
+    <h2 id="h-privacy">Privacy Policy</h2><p>Your days are yours. This is everything Veya does with your information.</p><p class="date">Effective date: 2026-12-22</p>
+  </div></div></div>
+  <div class="sheet split"><details class="toc"><summary>In this policy</summary><a href="#privacy-short">In short</a>
+<a href="#privacy-1">Information We Process</a>
+<a href="#privacy-2">Information We Do Not Collect</a>
+<a href="#privacy-3">How We Use Information</a>
+<a href="#privacy-4">Legal Bases</a>
+<a href="#privacy-5">Where Your Data Lives</a>
+<a href="#privacy-6">Friends, Sharing, and Live Collaboration</a>
+<a href="#privacy-7">Sign in with Apple and iCloud</a>
+<a href="#privacy-8">Subscriptions and Purchases</a>
+<a href="#privacy-9">Artificial Intelligence</a>
+<a href="#privacy-10">Voice, Microphone, and Speech</a>
+<a href="#privacy-11">Camera, Photos, and Documents</a>
+<a href="#privacy-12">Location and Places</a>
+<a href="#privacy-13">Notifications, Live Activities, Widgets, Alarms, and Siri</a>
+<a href="#privacy-14">Calendar and Apple Reminders</a>
+<a href="#privacy-15">Cookies, Tracking, and Analytics</a>
+<a href="#privacy-16">Third-Party Services</a>
+<a href="#privacy-17">Data Sharing</a>
+<a href="#privacy-18">International Data Transfers</a>
+<a href="#privacy-19">Security</a>
+<a href="#privacy-20">Data Retention</a>
+<a href="#privacy-21">Your Choices</a>
+<a href="#privacy-22">Your Rights</a>
+<a href="#privacy-23">Children</a>
+<a href="#privacy-24">Changes to This Policy</a>
+<a href="#privacy-25">Contact</a></details><div class="text"><p>This Privacy Policy applies to the Veya app for iPhone, iPad, and Apple Watch, and related services, operated by Thanaporn Puknoun ("Service Provider", "we", "us", or "our"). The Service Provider is the data controller for the personal data described here. Veya was created by Vivittachai Prempree.</p>
+<p>Veya helps you plan daily life with reminders, lists, notes, trips, a wardrobe, conversations, photo and document understanding, voice, calendar support, companions, friends and shared lists and notes, and optional cloud features. Core planning features work on your device.</p>
+<h3 id="privacy-short">In short</h3>
+<ul class="promise">
+  <li><svg viewBox="0 0 10 9" aria-hidden="true"><circle cx="4.5" cy="0.5" r=".43"/><circle cx="5.5" cy="0.5" r=".43"/><circle cx="3.5" cy="1.5" r=".43"/><circle cx="4.5" cy="1.5" r=".43"/><circle cx="5.5" cy="1.5" r=".43"/><circle cx="6.5" cy="1.5" r=".43"/><circle cx="2.5" cy="2.5" r=".43"/><circle cx="3.5" cy="2.5" r=".43"/><circle cx="4.5" cy="2.5" r=".43"/><circle cx="5.5" cy="2.5" r=".43"/><circle cx="6.5" cy="2.5" r=".43"/><circle cx="7.5" cy="2.5" r=".43"/><circle cx="1.5" cy="3.5" r=".43"/><circle cx="2.5" cy="3.5" r=".43"/><circle cx="3.5" cy="3.5" r=".43"/><circle cx="4.5" cy="3.5" r=".43"/><circle cx="5.5" cy="3.5" r=".43"/><circle cx="6.5" cy="3.5" r=".43"/><circle cx="7.5" cy="3.5" r=".43"/><circle cx="8.5" cy="3.5" r=".43"/><circle cx="0.5" cy="4.5" r=".43"/><circle cx="1.5" cy="4.5" r=".43"/><circle cx="2.5" cy="4.5" r=".43"/><circle cx="3.5" cy="4.5" r=".43"/><circle cx="4.5" cy="4.5" r=".43"/><circle cx="5.5" cy="4.5" r=".43"/><circle cx="6.5" cy="4.5" r=".43"/><circle cx="7.5" cy="4.5" r=".43"/><circle cx="8.5" cy="4.5" r=".43"/><circle cx="9.5" cy="4.5" r=".43"/><circle cx="1.5" cy="5.5" r=".43"/><circle cx="2.5" cy="5.5" r=".43"/><circle cx="3.5" cy="5.5" r=".43"/><circle cx="4.5" cy="5.5" r=".43"/><circle cx="5.5" cy="5.5" r=".43"/><circle cx="6.5" cy="5.5" r=".43"/><circle cx="7.5" cy="5.5" r=".43"/><circle cx="8.5" cy="5.5" r=".43"/><circle cx="1.5" cy="6.5" r=".43"/><circle cx="2.5" cy="6.5" r=".43"/><circle cx="3.5" cy="6.5" r=".43"/><circle cx="6.5" cy="6.5" r=".43"/><circle cx="7.5" cy="6.5" r=".43"/><circle cx="8.5" cy="6.5" r=".43"/><circle cx="1.5" cy="7.5" r=".43"/><circle cx="2.5" cy="7.5" r=".43"/><circle cx="3.5" cy="7.5" r=".43"/><circle cx="6.5" cy="7.5" r=".43"/><circle cx="7.5" cy="7.5" r=".43"/><circle cx="8.5" cy="7.5" r=".43"/><circle cx="1.5" cy="8.5" r=".43"/><circle cx="2.5" cy="8.5" r=".43"/><circle cx="3.5" cy="8.5" r=".43"/><circle cx="6.5" cy="8.5" r=".43"/><circle cx="7.5" cy="8.5" r=".43"/><circle cx="8.5" cy="8.5" r=".43"/></svg><span>Your library stays on your device, and in your own private iCloud if you turn sync on. We cannot open it.</span></li>
+  <li><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="4.5" cy="0.5" r=".43"/><circle cx="5.5" cy="0.5" r=".43"/><circle cx="6.5" cy="0.5" r=".43"/><circle cx="7.5" cy="0.5" r=".43"/><circle cx="8.5" cy="0.5" r=".43"/><circle cx="2.5" cy="1.5" r=".43"/><circle cx="3.5" cy="1.5" r=".43"/><circle cx="4.5" cy="1.5" r=".43"/><circle cx="5.5" cy="1.5" r=".43"/><circle cx="6.5" cy="1.5" r=".43"/><circle cx="7.5" cy="1.5" r=".43"/><circle cx="8.5" cy="1.5" r=".43"/><circle cx="9.5" cy="1.5" r=".43"/><circle cx="10.5" cy="1.5" r=".43"/><circle cx="1.5" cy="2.5" r=".43"/><circle cx="2.5" cy="2.5" r=".43"/><circle cx="3.5" cy="2.5" r=".43"/><circle cx="4.5" cy="2.5" r=".43"/><circle cx="8.5" cy="2.5" r=".43"/><circle cx="9.5" cy="2.5" r=".43"/><circle cx="10.5" cy="2.5" r=".43"/><circle cx="11.5" cy="2.5" r=".43"/><circle cx="1.5" cy="3.5" r=".43"/><circle cx="2.5" cy="3.5" r=".43"/><circle cx="3.5" cy="3.5" r=".43"/><circle cx="4.5" cy="3.5" r=".43"/><circle cx="10.5" cy="3.5" r=".43"/><circle cx="11.5" cy="3.5" r=".43"/><circle cx="0.5" cy="4.5" r=".43"/><circle cx="1.5" cy="4.5" r=".43"/><circle cx="2.5" cy="4.5" r=".43"/><circle cx="3.5" cy="4.5" r=".43"/><circle cx="4.5" cy="4.5" r=".43"/><circle cx="5.5" cy="4.5" r=".43"/><circle cx="10.5" cy="4.5" r=".43"/><circle cx="11.5" cy="4.5" r=".43"/><circle cx="12.5" cy="4.5" r=".43"/><circle cx="0.5" cy="5.5" r=".43"/><circle cx="1.5" cy="5.5" r=".43"/><circle cx="4.5" cy="5.5" r=".43"/><circle cx="5.5" cy="5.5" r=".43"/><circle cx="6.5" cy="5.5" r=".43"/><circle cx="11.5" cy="5.5" r=".43"/><circle cx="12.5" cy="5.5" r=".43"/><circle cx="0.5" cy="6.5" r=".43"/><circle cx="1.5" cy="6.5" r=".43"/><circle cx="5.5" cy="6.5" r=".43"/><circle cx="6.5" cy="6.5" r=".43"/><circle cx="7.5" cy="6.5" r=".43"/><circle cx="11.5" cy="6.5" r=".43"/><circle cx="12.5" cy="6.5" r=".43"/><circle cx="0.5" cy="7.5" r=".43"/><circle cx="1.5" cy="7.5" r=".43"/><circle cx="6.5" cy="7.5" r=".43"/><circle cx="7.5" cy="7.5" r=".43"/><circle cx="8.5" cy="7.5" r=".43"/><circle cx="11.5" cy="7.5" r=".43"/><circle cx="12.5" cy="7.5" r=".43"/><circle cx="0.5" cy="8.5" r=".43"/><circle cx="1.5" cy="8.5" r=".43"/><circle cx="2.5" cy="8.5" r=".43"/><circle cx="7.5" cy="8.5" r=".43"/><circle cx="8.5" cy="8.5" r=".43"/><circle cx="9.5" cy="8.5" r=".43"/><circle cx="10.5" cy="8.5" r=".43"/><circle cx="11.5" cy="8.5" r=".43"/><circle cx="12.5" cy="8.5" r=".43"/><circle cx="1.5" cy="9.5" r=".43"/><circle cx="2.5" cy="9.5" r=".43"/><circle cx="8.5" cy="9.5" r=".43"/><circle cx="9.5" cy="9.5" r=".43"/><circle cx="10.5" cy="9.5" r=".43"/><circle cx="11.5" cy="9.5" r=".43"/><circle cx="1.5" cy="10.5" r=".43"/><circle cx="2.5" cy="10.5" r=".43"/><circle cx="3.5" cy="10.5" r=".43"/><circle cx="4.5" cy="10.5" r=".43"/><circle cx="8.5" cy="10.5" r=".43"/><circle cx="9.5" cy="10.5" r=".43"/><circle cx="10.5" cy="10.5" r=".43"/><circle cx="11.5" cy="10.5" r=".43"/><circle cx="2.5" cy="11.5" r=".43"/><circle cx="3.5" cy="11.5" r=".43"/><circle cx="4.5" cy="11.5" r=".43"/><circle cx="5.5" cy="11.5" r=".43"/><circle cx="6.5" cy="11.5" r=".43"/><circle cx="7.5" cy="11.5" r=".43"/><circle cx="8.5" cy="11.5" r=".43"/><circle cx="9.5" cy="11.5" r=".43"/><circle cx="10.5" cy="11.5" r=".43"/><circle cx="4.5" cy="12.5" r=".43"/><circle cx="5.5" cy="12.5" r=".43"/><circle cx="6.5" cy="12.5" r=".43"/><circle cx="7.5" cy="12.5" r=".43"/><circle cx="8.5" cy="12.5" r=".43"/></svg><span>There are no ads, no tracking, and no analytics companies in Veya. We do not sell your information.</span></li>
+  <li><svg viewBox="0 0 16 8" aria-hidden="true"><circle cx="3.5" cy="0.5" r=".43"/><circle cx="4.5" cy="0.5" r=".43"/><circle cx="5.5" cy="0.5" r=".43"/><circle cx="6.5" cy="0.5" r=".43"/><circle cx="7.5" cy="0.5" r=".43"/><circle cx="8.5" cy="0.5" r=".43"/><circle cx="9.5" cy="0.5" r=".43"/><circle cx="10.5" cy="0.5" r=".43"/><circle cx="11.5" cy="0.5" r=".43"/><circle cx="12.5" cy="0.5" r=".43"/><circle cx="2.5" cy="1.5" r=".43"/><circle cx="3.5" cy="1.5" r=".43"/><circle cx="4.5" cy="1.5" r=".43"/><circle cx="5.5" cy="1.5" r=".43"/><circle cx="6.5" cy="1.5" r=".43"/><circle cx="7.5" cy="1.5" r=".43"/><circle cx="8.5" cy="1.5" r=".43"/><circle cx="9.5" cy="1.5" r=".43"/><circle cx="10.5" cy="1.5" r=".43"/><circle cx="11.5" cy="1.5" r=".43"/><circle cx="12.5" cy="1.5" r=".43"/><circle cx="13.5" cy="1.5" r=".43"/><circle cx="1.5" cy="2.5" r=".43"/><circle cx="2.5" cy="2.5" r=".43"/><circle cx="3.5" cy="2.5" r=".43"/><circle cx="7.5" cy="2.5" r=".43"/><circle cx="8.5" cy="2.5" r=".43"/><circle cx="9.5" cy="2.5" r=".43"/><circle cx="10.5" cy="2.5" r=".43"/><circle cx="11.5" cy="2.5" r=".43"/><circle cx="12.5" cy="2.5" r=".43"/><circle cx="13.5" cy="2.5" r=".43"/><circle cx="14.5" cy="2.5" r=".43"/><circle cx="15.5" cy="2.5" r=".43"/><circle cx="1.5" cy="3.5" r=".43"/><circle cx="2.5" cy="3.5" r=".43"/><circle cx="8.5" cy="3.5" r=".43"/><circle cx="9.5" cy="3.5" r=".43"/><circle cx="10.5" cy="3.5" r=".43"/><circle cx="11.5" cy="3.5" r=".43"/><circle cx="12.5" cy="3.5" r=".43"/><circle cx="13.5" cy="3.5" r=".43"/><circle cx="14.5" cy="3.5" r=".43"/><circle cx="15.5" cy="3.5" r=".43"/><circle cx="1.5" cy="4.5" r=".43"/><circle cx="2.5" cy="4.5" r=".43"/><circle cx="8.5" cy="4.5" r=".43"/><circle cx="9.5" cy="4.5" r=".43"/><circle cx="10.5" cy="4.5" r=".43"/><circle cx="11.5" cy="4.5" r=".43"/><circle cx="12.5" cy="4.5" r=".43"/><circle cx="13.5" cy="4.5" r=".43"/><circle cx="14.5" cy="4.5" r=".43"/><circle cx="15.5" cy="4.5" r=".43"/><circle cx="1.5" cy="5.5" r=".43"/><circle cx="2.5" cy="5.5" r=".43"/><circle cx="3.5" cy="5.5" r=".43"/><circle cx="7.5" cy="5.5" r=".43"/><circle cx="8.5" cy="5.5" r=".43"/><circle cx="9.5" cy="5.5" r=".43"/><circle cx="10.5" cy="5.5" r=".43"/><circle cx="11.5" cy="5.5" r=".43"/><circle cx="12.5" cy="5.5" r=".43"/><circle cx="13.5" cy="5.5" r=".43"/><circle cx="14.5" cy="5.5" r=".43"/><circle cx="15.5" cy="5.5" r=".43"/><circle cx="2.5" cy="6.5" r=".43"/><circle cx="3.5" cy="6.5" r=".43"/><circle cx="4.5" cy="6.5" r=".43"/><circle cx="5.5" cy="6.5" r=".43"/><circle cx="6.5" cy="6.5" r=".43"/><circle cx="7.5" cy="6.5" r=".43"/><circle cx="8.5" cy="6.5" r=".43"/><circle cx="9.5" cy="6.5" r=".43"/><circle cx="10.5" cy="6.5" r=".43"/><circle cx="11.5" cy="6.5" r=".43"/><circle cx="12.5" cy="6.5" r=".43"/><circle cx="13.5" cy="6.5" r=".43"/><circle cx="3.5" cy="7.5" r=".43"/><circle cx="4.5" cy="7.5" r=".43"/><circle cx="5.5" cy="7.5" r=".43"/><circle cx="6.5" cy="7.5" r=".43"/><circle cx="7.5" cy="7.5" r=".43"/><circle cx="8.5" cy="7.5" r=".43"/><circle cx="9.5" cy="7.5" r=".43"/><circle cx="10.5" cy="7.5" r=".43"/><circle cx="11.5" cy="7.5" r=".43"/><circle cx="12.5" cy="7.5" r=".43"/></svg><span>Cloud assistance is off until you turn it on. When it is on, OpenAI answers your requests for us. Veya’s server does not save what you send or the replies.</span></li>
+  <li><svg viewBox="0 0 14 7" aria-hidden="true"><circle cx="2.5" cy="0.5" r=".43"/><circle cx="3.5" cy="0.5" r=".43"/><circle cx="4.5" cy="0.5" r=".43"/><circle cx="5.5" cy="0.5" r=".43"/><circle cx="1.5" cy="1.5" r=".43"/><circle cx="2.5" cy="1.5" r=".43"/><circle cx="3.5" cy="1.5" r=".43"/><circle cx="4.5" cy="1.5" r=".43"/><circle cx="5.5" cy="1.5" r=".43"/><circle cx="6.5" cy="1.5" r=".43"/><circle cx="0.5" cy="2.5" r=".43"/><circle cx="1.5" cy="2.5" r=".43"/><circle cx="2.5" cy="2.5" r=".43"/><circle cx="5.5" cy="2.5" r=".43"/><circle cx="6.5" cy="2.5" r=".43"/><circle cx="7.5" cy="2.5" r=".43"/><circle cx="8.5" cy="2.5" r=".43"/><circle cx="9.5" cy="2.5" r=".43"/><circle cx="10.5" cy="2.5" r=".43"/><circle cx="11.5" cy="2.5" r=".43"/><circle cx="12.5" cy="2.5" r=".43"/><circle cx="13.5" cy="2.5" r=".43"/><circle cx="0.5" cy="3.5" r=".43"/><circle cx="1.5" cy="3.5" r=".43"/><circle cx="6.5" cy="3.5" r=".43"/><circle cx="7.5" cy="3.5" r=".43"/><circle cx="8.5" cy="3.5" r=".43"/><circle cx="9.5" cy="3.5" r=".43"/><circle cx="10.5" cy="3.5" r=".43"/><circle cx="11.5" cy="3.5" r=".43"/><circle cx="12.5" cy="3.5" r=".43"/><circle cx="13.5" cy="3.5" r=".43"/><circle cx="0.5" cy="4.5" r=".43"/><circle cx="1.5" cy="4.5" r=".43"/><circle cx="2.5" cy="4.5" r=".43"/><circle cx="5.5" cy="4.5" r=".43"/><circle cx="6.5" cy="4.5" r=".43"/><circle cx="7.5" cy="4.5" r=".43"/><circle cx="8.5" cy="4.5" r=".43"/><circle cx="9.5" cy="4.5" r=".43"/><circle cx="10.5" cy="4.5" r=".43"/><circle cx="12.5" cy="4.5" r=".43"/><circle cx="13.5" cy="4.5" r=".43"/><circle cx="1.5" cy="5.5" r=".43"/><circle cx="2.5" cy="5.5" r=".43"/><circle cx="3.5" cy="5.5" r=".43"/><circle cx="4.5" cy="5.5" r=".43"/><circle cx="5.5" cy="5.5" r=".43"/><circle cx="6.5" cy="5.5" r=".43"/><circle cx="8.5" cy="5.5" r=".43"/><circle cx="9.5" cy="5.5" r=".43"/><circle cx="12.5" cy="5.5" r=".43"/><circle cx="13.5" cy="5.5" r=".43"/><circle cx="2.5" cy="6.5" r=".43"/><circle cx="3.5" cy="6.5" r=".43"/><circle cx="4.5" cy="6.5" r=".43"/><circle cx="5.5" cy="6.5" r=".43"/><circle cx="8.5" cy="6.5" r=".43"/><circle cx="9.5" cy="6.5" r=".43"/></svg><span>Live changes on shared lists and notes are encrypted so that our server cannot read them.</span></li>
+  <li><svg viewBox="0 0 13 12" aria-hidden="true"><circle cx="6.5" cy="0.5" r=".43"/><circle cx="5.5" cy="1.5" r=".43"/><circle cx="6.5" cy="1.5" r=".43"/><circle cx="7.5" cy="1.5" r=".43"/><circle cx="4.5" cy="2.5" r=".43"/><circle cx="5.5" cy="2.5" r=".43"/><circle cx="6.5" cy="2.5" r=".43"/><circle cx="7.5" cy="2.5" r=".43"/><circle cx="8.5" cy="2.5" r=".43"/><circle cx="3.5" cy="3.5" r=".43"/><circle cx="4.5" cy="3.5" r=".43"/><circle cx="5.5" cy="3.5" r=".43"/><circle cx="6.5" cy="3.5" r=".43"/><circle cx="7.5" cy="3.5" r=".43"/><circle cx="8.5" cy="3.5" r=".43"/><circle cx="9.5" cy="3.5" r=".43"/><circle cx="5.5" cy="4.5" r=".43"/><circle cx="6.5" cy="4.5" r=".43"/><circle cx="7.5" cy="4.5" r=".43"/><circle cx="5.5" cy="5.5" r=".43"/><circle cx="6.5" cy="5.5" r=".43"/><circle cx="7.5" cy="5.5" r=".43"/><circle cx="0.5" cy="6.5" r=".43"/><circle cx="1.5" cy="6.5" r=".43"/><circle cx="5.5" cy="6.5" r=".43"/><circle cx="6.5" cy="6.5" r=".43"/><circle cx="7.5" cy="6.5" r=".43"/><circle cx="11.5" cy="6.5" r=".43"/><circle cx="12.5" cy="6.5" r=".43"/><circle cx="0.5" cy="7.5" r=".43"/><circle cx="1.5" cy="7.5" r=".43"/><circle cx="5.5" cy="7.5" r=".43"/><circle cx="6.5" cy="7.5" r=".43"/><circle cx="7.5" cy="7.5" r=".43"/><circle cx="11.5" cy="7.5" r=".43"/><circle cx="12.5" cy="7.5" r=".43"/><circle cx="0.5" cy="8.5" r=".43"/><circle cx="1.5" cy="8.5" r=".43"/><circle cx="11.5" cy="8.5" r=".43"/><circle cx="12.5" cy="8.5" r=".43"/><circle cx="0.5" cy="9.5" r=".43"/><circle cx="1.5" cy="9.5" r=".43"/><circle cx="11.5" cy="9.5" r=".43"/><circle cx="12.5" cy="9.5" r=".43"/><circle cx="0.5" cy="10.5" r=".43"/><circle cx="1.5" cy="10.5" r=".43"/><circle cx="2.5" cy="10.5" r=".43"/><circle cx="3.5" cy="10.5" r=".43"/><circle cx="4.5" cy="10.5" r=".43"/><circle cx="5.5" cy="10.5" r=".43"/><circle cx="6.5" cy="10.5" r=".43"/><circle cx="7.5" cy="10.5" r=".43"/><circle cx="8.5" cy="10.5" r=".43"/><circle cx="9.5" cy="10.5" r=".43"/><circle cx="10.5" cy="10.5" r=".43"/><circle cx="11.5" cy="10.5" r=".43"/><circle cx="12.5" cy="10.5" r=".43"/><circle cx="1.5" cy="11.5" r=".43"/><circle cx="2.5" cy="11.5" r=".43"/><circle cx="3.5" cy="11.5" r=".43"/><circle cx="4.5" cy="11.5" r=".43"/><circle cx="5.5" cy="11.5" r=".43"/><circle cx="6.5" cy="11.5" r=".43"/><circle cx="7.5" cy="11.5" r=".43"/><circle cx="8.5" cy="11.5" r=".43"/><circle cx="9.5" cy="11.5" r=".43"/><circle cx="10.5" cy="11.5" r=".43"/><circle cx="11.5" cy="11.5" r=".43"/></svg><span>You can export your data or delete your account in Profile at any time.</span></li>
+</ul>
 <h3 id="privacy-1">1. Information We Process</h3>
 <p>What Veya processes depends on the features you use.</p>
 <h4>Account and identity</h4>
 <ul>
   <li>A Sign in with Apple identifier, stored in the device Keychain</li>
-  <li>A hash of that identifier, used as a stable account key for your username mapping, beta invite access, and the testing token counter</li>
+  <li>A hash of that identifier, used as a stable account key for your username, your cloud allowance, and your plan</li>
   <li>Your name, if Apple provides it</li>
-  <li>An optional public @username that you create, and the look of your Veya mascot, which is shown with it</li>
+  <li>An optional public @username that you create, and the look of your companion (Veya, Ceya, or both), which is shown with it</li>
   <li>A confirmation, stored on the device, that you meet the age requirement for the product and, if you turn cloud assistance on, that you are 18 or older</li>
 </ul>
 <p>We do not request your email address through Sign in with Apple. We do not collect your date of birth, gender, or contacts. The age confirmation is a yes-or-no choice. It is not a copy of an identity document.</p>
 <p>The hash is a stable account identifier. It is not an anonymous identifier.</p>
 <h4>App content you create</h4>
 <ul>
-  <li>Reminders, lists, notes, scans, extracted text, conversations, trip details, wardrobe entries, place details, mascot preferences, and related metadata</li>
+  <li>Reminders, lists, notes, scans, extracted text, conversations, trip details, wardrobe entries, place details, your daily rhythm and check-ins, companion looks and saved outfits, and related metadata</li>
   <li>Photos, camera captures, list covers, packing photos, and chat attachments you choose to add</li>
-  <li>Voice recordings and transcripts, when you use Quick Rem or chat</li>
+  <li>Voice recordings and transcripts, when you use Quick Rem, Quick Set, chat, or a recording in a note</li>
+  <li>Text, links, photos, and files you send to Veya with the share button in another app</li>
+  <li>Reminders and notes you make on Apple Watch</li>
   <li>Calendar and Apple Reminders information, if you connect those features</li>
 </ul>
 <h4>Friends and sharing, only when you use them</h4>
 <ul>
-  <li>Friend links: when you add someone, a record in the public iCloud directory names your Veya iCloud identifier, theirs, your @username, and your mascot's look, so they see your request and know you're friends</li>
-  <li>Share invites: when you share with a friend, a record addressed to them carries the share link and your @username</li>
+  <li>Friend links: when you add someone, a record in the public iCloud directory names your Veya iCloud identifier, theirs, your @username, and your companion's look, so they see your request and know you're friends</li>
+  <li>Share invites: when you share with a friend, a record addressed to them carries your @username and the share link, encrypted so only that friend can read the link</li>
   <li>The people on a list or note you share or join, and what each can do, kept by Apple's iCloud sharing</li>
   <li>While a shared note is open: your @username, the page you're on, and when you were last there, so others on it can see who's here</li>
   <li>While a shared list or note is open: a connection to Veya's server that passes changes and "who's here" between the people on it (see section 6)</li>
@@ -205,22 +333,24 @@ Email: <a href="mailto:veya.dailylife@gmail.com">veya.dailylife@gmail.com</a></p
 <ul>
   <li>Camera, when you scan or take a photo. The camera stops when you leave that feature.</li>
   <li>Photos, when you attach a photo or choose a cover. Veya receives only the items you pick.</li>
-  <li>Microphone, for Quick Rem and chat.</li>
-  <li>Speech recognition, to transcribe on the device when cloud assistance is off.</li>
+  <li>Microphone, for Quick Rem, Quick Set, chat, and recordings in notes.</li>
+  <li>Speech recognition, so Apple can turn your speech into text (section 10).</li>
   <li>Calendar, when you choose to read selected calendars or add a reminder to Calendar.</li>
   <li>Apple Reminders, when you choose to bring reminders into Veya and sync edits and completion.</li>
-  <li>Location, only while you are using place features, such as nearby search or a route from your current location.</li>
+  <li>Location, for place features: nearby search, a route from where you are, or a reminder when you arrive at or leave a place (section 12).</li>
+  <li>Face ID, Touch ID, or your passcode, to open notes you lock. Apple does the check. Veya only learns whether it worked.</li>
   <li>Notifications, Live Activities, and alarms, when you allow them for reminders or list follow-through.</li>
 </ul>
-<h4>Beta and allowance records</h4>
+<h4>Plan and allowance records</h4>
 <ul>
-  <li>Invite codes and the claim that this account redeemed a code, stored in iCloud so the beta can recognize returning access</li>
-  <li>A server-held testing token balance for cloud assistance: tokens used, a hold for a request in progress, and the reset time</li>
+  <li>Your plan, when it ends, whether it was refunded, and whether it came from the App Store or a test purchase, together with a scrambled form of Apple’s transaction number (section 8)</li>
+  <li>Your cloud allowance: how much was used, a hold for a request in progress, and the reset time</li>
+  <li>If you joined our private beta, the claim that this account redeemed an invite code, stored in iCloud</li>
 </ul>
 <h4>Technical information</h4>
 <ul>
   <li>Device operating system and app version, where needed to run a feature or prepare a support request you choose to send</li>
-  <li>Network and security information processed by Apple or Google when their services are used</li>
+  <li>Network and security information processed by Apple, Railway, or OpenAI when their services are used</li>
   <li>Error and reliability information kept on the device</li>
 </ul>
 <h3 id="privacy-2">2. Information We Do Not Collect</h3>
@@ -228,7 +358,9 @@ Email: <a href="mailto:veya.dailylife@gmail.com">veya.dailylife@gmail.com</a></p
 <ul>
   <li>Request email through Sign in with Apple</li>
   <li>Collect your date of birth, gender, or contacts</li>
-  <li>Continuously track your location, including in the background</li>
+  <li>Track where you go, or keep a history of your location</li>
+  <li>See your card, bank, or other payment details</li>
+  <li>Receive your face, fingerprint, or passcode</li>
   <li>Use advertising SDKs or third-party analytics SDKs</li>
   <li>Sell personal information</li>
   <li>Share personal information for cross-context behavioral advertising</li>
@@ -237,89 +369,118 @@ Email: <a href="mailto:veya.dailylife@gmail.com">veya.dailylife@gmail.com</a></p
 <p>We use information to:</p>
 <ul>
   <li>Provide the features you choose</li>
-  <li>Recognize your Sign in with Apple session and keep beta access with the right account</li>
+  <li>Recognize your Sign in with Apple session</li>
+  <li>Check your App Store purchase and give your account the plan you paid for</li>
   <li>Save and sync private app data when you enable iCloud sync</li>
   <li>Provide on-device help, and cloud assistance only after you turn it on</li>
   <li>Schedule reminders, notifications, Live Activities, widgets, and alarms you confirm</li>
   <li>Show Apple Calendar events and Apple Reminders you choose to connect</li>
-  <li>Search for places when you ask</li>
+  <li>Search for places, work out travel time, and remind you at a place when you ask</li>
+  <li>Show your own patterns back to you, such as finished tasks, streaks, and rewards. This is worked out on your device</li>
   <li>Personalize assistant responses with information you already provided, such as your username or first name</li>
   <li>Let you add friends, share lists and notes, and see each other's changes and presence while a shared item is open</li>
   <li>Send you a notification when a friend shares something with you or wants to be friends, if you allow notifications</li>
-  <li>Apply the testing token allowance</li>
+  <li>Apply the daily allowance for cloud assistance</li>
   <li>Respond to support, privacy, and deletion requests you send us</li>
   <li>Protect the Service, prevent abuse, and comply with law</li>
 </ul>
 <h3 id="privacy-4">4. Legal Bases</h3>
 <p>Under Thailand's Personal Data Protection Act (PDPA) and similar laws, we process personal data:</p>
 <ul>
-  <li>To provide the Service you ask for under these Terms, such as your library, sync, friends, sharing, and sign-in</li>
-  <li>With your consent, for cloud assistance, photo understanding, and permissions such as camera, microphone, location, and notifications. You can withdraw consent at any time; that does not affect processing before you withdrew it</li>
+  <li>To provide the Service you ask for under these Terms, such as your library, sync, friends, sharing, sign-in, and the plan you buy</li>
+  <li>With your consent, for cloud assistance, including sending content to OpenAI in the United States, and for permissions such as camera, microphone, location, and notifications. You can withdraw consent at any time; that does not affect processing before you withdrew it</li>
   <li>For our legitimate interests in keeping the Service secure, preventing abuse, and applying usage limits, in ways that do not override your rights</li>
   <li>Where the law requires it</li>
 </ul>
 <h3 id="privacy-5">5. Where Your Data Lives</h3>
 <h4>On your device</h4>
-<p>Your library, preferences, voice memories, widget snapshot, and Keychain-protected account identifier can remain on your iPhone or iPad. On-device intelligence, on-device transcription, and local notifications stay on the device.</p>
+<p>Your library, preferences, voice memories, widget snapshot, and Keychain-protected account identifier can remain on your iPhone or iPad. On-device intelligence and local notifications stay on the device. Reminders you delete wait in Recently Deleted on that device for 30 days.</p>
+<p>Apple Watch gets a copy of what it shows, such as today’s reminders, directly from your iPhone. What you say or write on the Watch goes to your iPhone.</p>
+<p>What you share to Veya from another app waits on your device until Veya saves it.</p>
 <h4>Your private iCloud</h4>
-<p>If you turn on iCloud sync, private app data may be stored in your private iCloud database. That can include lists, reminders, notes, conversations, scans you save, voice memories, list and packing photos, chat attachments, wardrobe entries, and mascot preferences. Your iCloud account is controlled by Apple. We do not treat that private database as a copy we operate.</p>
+<p>If you turn on iCloud sync, private app data may be stored in your private iCloud database. That can include lists, reminders, notes, conversations, scans you save, voice memories, list and packing photos, chat attachments, wardrobe entries, preferences, and companion looks. Notes you delete wait in Recently Deleted for 30 days. Your iCloud account is controlled by Apple. We cannot open that private database.</p>
 <p>Turning off iCloud sync does not automatically delete copies already stored in iCloud.</p>
 <h4>Public iCloud records we can read</h4>
 <p>A few records are stored in a public iCloud directory:</p>
 <ul>
-  <li>Your public @username and a random profile identifier. The link between that username and the hash of your Apple identifier stays in your private iCloud database.</li>
-  <li>This account’s beta invite claim</li>
-  <li>Friend links and share invites you create (section 6). Other signed-in Veya users who know the Veya iCloud identifier involved can read them. They do not contain your lists, notes, or Apple ID</li>
-  <li>Legacy testing token counters from earlier builds, tied to the hash of your Apple identifier. New cloud usage is tracked by the backend instead.</li>
+  <li>Your public @username, a random profile identifier, and a key that friends use to encrypt invites to you. The link between that username and the hash of your Apple identifier stays in your private iCloud database.</li>
+  <li>Friend links and share invites you create (section 6). Other signed-in Veya users who know the Veya iCloud identifier involved can read them. They do not contain your lists, notes, or Apple ID, and the share link inside an invite is encrypted</li>
+  <li>From our private beta: an invite claim, and usage counters from early builds, tied to the hash of your Apple identifier. Veya no longer uses the counters</li>
 </ul>
 <p>Your photos, trips, wardrobe, reminders, conversations, and Apple sign-in identifier are not published in the public username directory.</p>
-<h4>Google Gemini, only if you opt in</h4>
-<p>If you enable cloud assistance, the content described in section 9 is sent to Google Gemini to generate a response or transcription. Photos are included only when photo understanding is also on.</p>
-<h4>Our own systems</h4>
-<p>Veya operates a backend hosted on Railway. Sign in with Apple sends a short-lived identity token, nonce, installation identifier, and authorization code to this backend to authenticate your account. It stores keyed hashes for account, device, and session identifiers, session expiry and abuse-prevention records, cloud token balances, and an encrypted Apple refresh token when Apple’s code exchange succeeds. A hash is a stable account identifier, not anonymous data.</p>
-<p>If you enable cloud assistance, selected request content passes through this backend to Google Gemini. Veya does not save prompts, photos, voice clips, or generated replies in the server account ledger and disables request-body and access logging in the app server. Railway processes network requests and infrastructure metadata as the hosting provider. The backend does not receive a copy of your whole private iCloud library. The app requests renewed cloud consent for this processing change.</p>
+<h4>Veya’s server</h4>
+<p>Veya’s server is hosted on Railway. Sign in with Apple sends it a short-lived identity token, nonce, installation identifier, and authorization code, so it can check your account. It stores:</p>
+<ul>
+  <li>Scrambled (keyed-hash) identifiers for your account, device, and sessions. They are stable identifiers, not anonymous data</li>
+  <li>Session end dates and short-lived records that prevent abuse</li>
+  <li>Your cloud allowance and plan records (section 1)</li>
+  <li>An encrypted Apple refresh token, used to end Sign in with Apple access when you delete your account</li>
+</ul>
+<p>If you turn on cloud assistance, the content of each request passes through this server to OpenAI. The server does not save prompts, photos, voice clips, or replies, and does not write them to its logs. Railway processes network requests and infrastructure metadata as the hosting provider. The server does not receive a copy of your whole library.</p>
+<h4>OpenAI, only if you turn cloud assistance on</h4>
+<p>The content described in section 9 is sent to OpenAI to write a reply, understand a photo, or turn speech into text.</p>
 <h3 id="privacy-6">6. Friends, Sharing, and Live Collaboration</h3>
-<p><strong>Friends.</strong> Adding a friend creates a friend link in the public iCloud directory (section 5). Your friend sees your @username and your Veya mascot. Removing or blocking a friend deletes the link you made. Requests and invites from people you blocked are ignored by Veya.</p>
-<p><strong>Shared lists and notes.</strong> A shared list or note, and everything in it, stays in the iCloud database of the person who shared it, and Apple's iCloud sharing decides who can open it. Apple may show the people on a share each other's names or the contact details an invitation was sent to. If you send an invitation through Messages, Veya may post a short "edited" notice to that conversation, at most once every two minutes.</p>
-<p><strong>Live collaboration.</strong> While a shared list or note is open, your device connects to Veya's server on Railway. The server passes three kinds of message between the people who have that item open: "something changed", "who's here and on which page", and the change itself (a list item or a page of a note). The change is encrypted on your device with a key made from the share's link, which only people on the share have, and Veya's server cannot read it. The server does not store any of these messages. To keep the service stable, it keeps short-lived, in-memory counters for each connection, and it identifies the room only by a scrambled code of the share link. Everything still syncs through iCloud as usual.</p>
+<p><strong>Friends.</strong> Adding a friend creates a friend link in the public iCloud directory (section 5). Your friend sees your @username and your companion’s look. Removing or blocking a friend deletes the link you made. Requests and invites from people you blocked are ignored by Veya.</p>
+<p><strong>Shared lists and notes.</strong> A shared list or note, and everything in it, stays in the iCloud database of the person who shared it, and Apple's iCloud sharing decides who can open it. When someone shares with you or asks to be friends, Apple can deliver a notification, and your own device decrypts the invite. Apple may show the people on a share each other's names or the contact details an invitation was sent to. If you send an invitation through Messages, Veya may post a short "edited" notice to that conversation, at most once every two minutes.</p>
+<p><strong>Live collaboration.</strong> While a shared list or note is open, your device connects to Veya's server on Railway. The server passes three kinds of message between the people who have that item open: "something changed", "who's here and on which page", and the change itself (a list item or a page of a note). The change is encrypted on your device with a random key kept inside the share in iCloud, which only people on the share have, and Veya's server cannot read it. The key is replaced when someone leaves or is removed, the next time the owner's Veya syncs. The server does not store any of these messages. To keep the service stable, it keeps short-lived, in-memory counters for each connection, and it identifies the room only by a scrambled code made from that key. Everything still syncs through iCloud as usual.</p>
 <h3 id="privacy-7">7. Sign in with Apple and iCloud</h3>
 <p>Veya uses Sign in with Apple to identify your app session. We do not ask Apple for your email address.</p>
-<p>Your Apple account identifier may be stored in the device Keychain. Veya hashes it to scope your username mapping, invite access, and testing allowance. The same person produces the same hash. That is why it is not described as anonymous.</p>
-<h3 id="privacy-8">8. Private Beta Invites</h3>
-<p>Invite codes, and a record that an account redeemed one, are stored in iCloud. The redemption is tied to the hash of the Sign in with Apple identifier. This lets Veya reopen the app for an account that already joined, and lets the beta owner see which codes have been claimed.</p>
-<p>Deleting the app does not by itself remove an invite claim. Delete account includes this account’s invite access when iCloud allows the deletion.</p>
+<p>Your Apple account identifier may be stored in the device Keychain. Veya hashes it to keep your username, allowance, and plan with the right account. The same person produces the same hash. That is why it is not described as anonymous.</p>
+<h3 id="privacy-8">8. Subscriptions and Purchases</h3>
+<p>Paid plans are sold by Apple. Apple handles your payment and does not give us your name, card, or bank details.</p>
+<p>When you buy or restore a plan, the app sends Apple’s signed purchase record to Veya’s server, which checks that it really came from Apple. Apple also tells the server when a plan renews, changes, is refunded, or ends. The server keeps the plan, its end date, whether it was refunded, whether it was a test purchase, and a scrambled form of the transaction number, tied to your scrambled account identifier. It does not keep the purchase record itself.</p>
+<p>If you use a Veya Lifetime key, the server keeps a scrambled form of the key, when it was used, the scrambled account that used it, and a short label we wrote when we made it.</p>
+<p>We use these records to give you your plan, prevent misuse, and answer questions about purchases.</p>
 <h3 id="privacy-9">9. Artificial Intelligence</h3>
-<p>Cloud assistance is optional and off by default. You can use Veya without it. Some cloud-only help will be unavailable.</p>
-<p>If you turn it on, Veya can send:</p>
+<p><strong>On your device.</strong> Where Apple Intelligence is available, Veya uses Apple’s on-device model for things like summaries, suggestions, and simple requests. That content does not leave your device. Image Playground, if you use it in a note, is provided by Apple.</p>
+<p><strong>Cloud assistance.</strong> Cloud assistance is optional and off by default. You can use Veya without it. Some help that needs it will be unavailable.</p>
+<p>If you turn it on, a request can include:</p>
 <ul>
-  <li>Your question and the conversation around it</li>
-  <li>Selected reminder, list, and scan text</li>
-  <li>Relevant profile context, which may include your public username and first name</li>
+  <li>Your question and the recent conversation</li>
+  <li>The names and details of lists and reminders that may help answer it, including due dates, places, notes on a reminder, and subtasks</li>
+  <li>Short text from Quick Rem memories you saved, and the titles of related chats</li>
+  <li>Text from scans, receipts, tickets, and files you add</li>
+  <li>A resized copy of a photo, when you ask Veya Cloud AI about it</li>
   <li>A voice clip, when cloud transcription is used</li>
+  <li>Your public username, first name, language, time zone, and how you like replies</li>
+  <li>When you ask Cleo: the pieces in your wardrobe and the style and fit preferences you gave</li>
 </ul>
-<p>A photo is sent only if you separately turn on photo understanding. Choosing a list cover or picking a photo does not grant that permission.</p>
-<p>This beta sends those requests through Veya’s backend hosted on Railway to Google Gemini. Google may retain and process them under the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> that apply to the account we use. Unpaid and paid Gemini access follow different rules, including whether content may be used to improve Google’s products and how long it is kept. Veya does not control that retention and cannot promise that Gemini keeps nothing. Avoid sending sensitive, confidential, or personal information.</p>
-<p>The server-enforced testing allowance is 20,000 tokens over a 24-hour period beginning with first charged use for this Apple account. It resets on the schedule shown in Intelligence. It is not a paid entitlement.</p>
-<p>Turning cloud assistance off in Profile → Intelligence withdraws consent. New requests stop. A request already underway is cancelled when the connection allows it, and a cancelled result is not applied. Content Gemini has already received is not erased by that switch.</p>
-<p>If the provider changes, the app requires a new consent before any new remote request.</p>
+<p>Events from your connected calendars, and notes in your Notes library, are not added to a request by themselves. They are sent only if you type, attach, or photograph them, or ask about a list you put them in. For day suggestions, OpenAI is told only how many events you have, not what they are. Choosing a list cover or picking a photo does not send that photo.</p>
+<p><strong>OpenAI.</strong> Requests go through Veya’s server on Railway to OpenAI, which processes them for us under its <a href="https://openai.com/policies/services-agreement/">business terms</a>. Under <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI’s rules for this kind of access</a>:</p>
+<ul>
+  <li>OpenAI does not use the content to train its models unless we choose to allow it, and we do not allow it</li>
+  <li>OpenAI may keep requests and replies for up to 30 days to check for misuse, or longer if the law requires it or it is needed to protect people from harm. Authorized staff and contractors may review content for that reason</li>
+  <li>We ask OpenAI not to keep a copy of the conversation for later use</li>
+</ul>
+<p>We send OpenAI no Apple ID, email address, or payment details. We do not control OpenAI’s systems and cannot promise that nothing is kept there. Please avoid sending sensitive or confidential information, or other people’s personal information.</p>
+<p><strong>Your control.</strong> Turning cloud assistance off in Profile → Intelligence withdraws consent. New requests stop. A request already underway is cancelled when the connection allows it, and a cancelled result is not applied. Content OpenAI has already received is not erased by that switch.</p>
+<p>If the provider changes, the app asks for new consent before it sends anything to the new one. Earlier versions of Veya used Google Gemini. This policy covers versions that use OpenAI, and the app names the current provider before you agree.</p>
+<p>We do not use your content to train AI models, and Veya does not make decisions about you that have legal or similar effects.</p>
 <h3 id="privacy-10">10. Voice, Microphone, and Speech</h3>
-<p>The microphone is used for Quick Rem and chat.</p>
-<p>When cloud assistance is off, speech recognition runs on your device. The clip is not sent to Gemini.</p>
-<p>When cloud assistance is on, a voice clip can be sent through Veya’s Railway backend to Google Gemini for transcription.</p>
-<p>Quick Rem keeps the recording and transcript only when you choose Memory. Choosing Reminder deletes the recording after transcription. Chat recordings are deleted after transcription. A voice memory is saved on purpose. It can remain on the device and, if sync is on, in your private iCloud database, until you delete it.</p>
+<p>The microphone is used for Quick Rem, Quick Set, chat, and recordings in notes, and only while you record.</p>
+<p>When cloud assistance is off, and always in Quick Set and on Apple Watch, Apple’s speech recognition turns your speech into text. It runs on your device when your language supports that. In Quick Set and on Apple Watch, if your language does not support it, the clip may be sent to Apple’s speech service. It is not sent to OpenAI.</p>
+<p>When cloud assistance is on, a voice clip from Quick Rem or chat can be sent through Veya’s server to OpenAI to be turned into text.</p>
+<p>Quick Rem keeps the recording and transcript only when you choose Memory. Choosing Reminder deletes the recording after transcription. Chat recordings are deleted after transcription. A voice memory or a recording in a note is saved on purpose. It can remain on the device and, if sync is on, in your private iCloud database, until you delete it.</p>
+<p>The voices of Veya’s characters are recordings that come with the app. Playing them sends nothing.</p>
 <h3 id="privacy-11">11. Camera, Photos, and Documents</h3>
 <p>Camera access is requested only when you scan or take a photo. The camera stops when you leave that feature.</p>
 <p>Photos and attachments are processed only when you select, capture, or attach them. A discovery-camera photo is not stored in History or iCloud unless you choose to save the result. List covers, packing photos, and chat attachments may remain on your device and may sync through private iCloud when sync is on.</p>
-<p>Choosing a list cover does not by itself send that photo to Gemini. Text extracted from a scan, receipt, ticket, or similar capture stays on the device unless you use cloud assistance for that request.</p>
+<p>Choosing a list cover does not by itself send that photo to OpenAI. Text extracted from a scan, receipt, ticket, or similar capture stays on the device unless you use cloud assistance for that request.</p>
 <h3 id="privacy-12">12. Location and Places</h3>
-<p>Veya does not continuously track your location.</p>
-<p>Location is requested only while you use a place feature, such as searching nearby or asking for a route from your current location. Place search may use Apple MapKit. A place you attach may be stored with the related reminder, trip, or other item.</p>
+<p>Veya does not track where you go and keeps no history of your location.</p>
+<p>Veya asks for location only for a place feature:</p>
+<ul>
+  <li><strong>Nearby search and routes.</strong> Your location is used at that moment. Apple Maps answers searches, routes, and travel times between places you attached.</li>
+  <li><strong>Reminders at a place.</strong> If you ask to be reminded when you arrive at or leave a place, iOS watches for that place, even when Veya is closed, and shows the reminder. Veya is not told where you are. iOS stops watching when you finish or remove the reminder.</li>
+</ul>
+<p>A place you attach is stored with the related reminder, trip, or other item. You can turn location off in iOS Settings at any time; place reminders then stop.</p>
 <h3 id="privacy-13">13. Notifications, Live Activities, Widgets, Alarms, and Siri</h3>
-<p>If you allow notifications, Veya may schedule local reminder notifications on your device.</p>
+<p>If you allow notifications, Veya may schedule reminders, check-ins, and plan suggestions on your device, and Apple can deliver a notification when a friend shares something with you.</p>
 <p>If you allow Live Activities, Veya may show progress for a list or reminder you choose to follow on the Lock Screen or Dynamic Island.</p>
 <p>Widgets read a snapshot of reminders stored for the widget on your device. They are not an advertising surface.</p>
 <p>An urgent alarm is scheduled only when you confirm that reminder. Alarms use Apple’s alarm service on the device.</p>
-<p>Siri and Shortcuts can create a reminder from a phrase you speak to Apple. That action uses the app on your device. It does not require cloud assistance.</p>
+<p>Siri and Shortcuts can create a reminder or note from a phrase you speak to Apple. That action uses the app on your device. It does not require cloud assistance.</p>
+<p>Veya lets iOS search find your reminders, lists, and notes by name. That index stays on your device. For a locked note, only its title is included.</p>
 <p>These features do not use your contacts and are not used for advertising.</p>
 <h3 id="privacy-14">14. Calendar and Apple Reminders</h3>
 <p>If you connect Calendar, Veya reads the calendars you select and can add a reminder to Calendar when you choose Add to Calendar. Local reminders work without calendar access.</p>
@@ -327,39 +488,42 @@ Email: <a href="mailto:veya.dailylife@gmail.com">veya.dailylife@gmail.com</a></p
 <p>Deleting your Veya account, or deleting Veya data, does not by itself delete events or reminders stored in Apple’s apps.</p>
 <h3 id="privacy-15">15. Cookies, Tracking, and Analytics</h3>
 <p>Veya does not use advertising cookies, pixels, or third-party analytics SDKs.</p>
-<p>Because Veya is a mobile app, it does not use website cookies in the ordinary sense. Apple or Google may process technical information such as an IP address, device information, or security logs when their services are used to operate a feature you turned on.</p>
+<p>Because Veya is a mobile app, it does not use website cookies in the ordinary sense. Apple, Railway, or OpenAI may process technical information such as an IP address, device information, or security logs when their services are used to operate a feature you turned on.</p>
 <h3 id="privacy-16">16. Third-Party Services</h3>
 <p>Veya relies on:</p>
 <ul>
-  <li>Apple services such as Sign in with Apple, iCloud, CloudKit, MapKit, Calendar, Reminders, notifications, Live Activities, widgets, Siri, alarms, speech recognition, and the App Store — <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a></li>
-  <li>Railway, hosting Veya’s backend: account authentication, opted-in cloud requests, and the live collaboration relay — <a href="https://railway.com/legal/privacy">Railway Privacy Policy</a></li>
-  <li>Google Gemini, if you turn on cloud assistance — <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+  <li>Apple services such as Sign in with Apple, iCloud, CloudKit, Apple Maps, Calendar, Reminders, notifications, Live Activities, widgets, Siri, alarms, speech recognition, Apple Intelligence, and the App Store — <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a></li>
+  <li>Railway, hosting Veya’s server: account checks, plan and allowance records, opted-in cloud requests, and the live collaboration relay — <a href="https://railway.com/legal/privacy">Railway Privacy Policy</a></li>
+  <li>OpenAI, if you turn on cloud assistance — <a href="https://developers.openai.com/api/docs/guides/your-data">how OpenAI handles this data</a>, <a href="https://openai.com/policies/services-agreement/">services agreement</a>, and <a href="https://openai.com/policies/privacy-policy/">OpenAI Privacy Policy</a></li>
 </ul>
 <p>These providers process information under their own terms and privacy policies.</p>
 <h3 id="privacy-17">17. Data Sharing</h3>
 <p>We do not sell your personal information. We do not share it for third-party targeted advertising.</p>
 <p>Information leaves your device in these cases:</p>
 <ul>
-  <li>Apple, when you use Sign in with Apple, iCloud, maps, notifications, or another Apple feature</li>
-  <li>Veya’s backend hosted on Railway, for account authentication and cloud usage records, and to pass encrypted live changes between people on a shared item while it is open</li>
-  <li>The people you add as friends or share with: your @username and mascot, and the lists and notes you choose to share, as described in section 6</li>
+  <li>Apple, when you use Sign in with Apple, iCloud, maps, notifications, App Store purchases, or another Apple feature</li>
+  <li>Veya’s server hosted on Railway, for account checks and for plan and allowance records, and to pass encrypted live changes between people on a shared item while it is open</li>
+  <li>The people you add as friends or share with: your @username and companion’s look, and the lists and notes you choose to share, as described in section 6</li>
   <li>Other signed-in Veya users who know the Veya iCloud identifier involved can read friend links and invites in the public directory (section 5)</li>
-  <li>Google Gemini through that backend, when you turn cloud assistance on, and for a photo only when photo understanding is also on</li>
+  <li>OpenAI through that server, when you turn cloud assistance on (section 9)</li>
   <li>Us, when you email support and choose what to include</li>
   <li>When the law, a court order, or a similar legal process requires it</li>
   <li>When necessary to protect rights, safety, or security, or to prevent fraud</li>
 </ul>
 <p>A problem report is sent only if you review it and a destination is available. If it cannot be sent, the app says so. The report is limited to what you choose to include. It does not attach your private library automatically.</p>
 <h3 id="privacy-18">18. International Data Transfers</h3>
-<p>Your information may be processed in countries other than where you live. Private iCloud data is handled by Apple. Cloud assistance, if you turn it on, passes through Veya’s Railway backend and is processed by Google. Their privacy policies describe their own international safeguards.</p>
-<p>Veya’s backend receives account authentication data and the selected content needed for cloud requests you enable. It does not receive a full copy of your private library. Railway and Google may process the information outside your country under their applicable terms and privacy policies.</p>
+<p>Your information may be processed in countries other than where you live. Private iCloud data is handled by Apple.</p>
+<p>Veya’s server receives account data, plan and allowance records, and the content of cloud requests you make. It does not receive a full copy of your private library. If you turn cloud assistance on, that content is sent to OpenAI in the United States.</p>
+<p>Those countries may protect personal data differently from yours. We rely on your consent for cloud assistance, on what is needed to give you the Service, and on the safeguards that Apple, Railway, and OpenAI describe in their own terms.</p>
 <h3 id="privacy-19">19. Security</h3>
 <p>We protect your information with measures that fit a small personal app, including:</p>
 <ul>
   <li>Your Veya server session is kept in the iOS Keychain on this device only, and the server stores only scrambled (keyed-hash) forms of account, device, and session identifiers</li>
   <li>Sign in with Apple tokens are fully verified and can't be used twice</li>
-  <li>All connections to Veya's server and to Apple and Google use encryption in transit</li>
-  <li>Live collaboration changes are encrypted on your device before they leave it (section 6)</li>
+  <li>All connections to Veya's server, Apple, and OpenAI use encryption in transit</li>
+  <li>Live collaboration changes, and the share link inside an invite, are encrypted on your device before they leave it (section 6)</li>
+  <li>Purchases are checked against Apple’s own signature</li>
+  <li>You can lock a note behind Face ID, Touch ID, or your passcode. The lock hides the note inside Veya. It is not a separate encryption of the note</li>
   <li>Request sizes, sign-in attempts, and usage are limited to prevent abuse, and the server does not log request content</li>
   <li>Documents you import are rendered with internet access blocked</li>
 </ul>
@@ -368,18 +532,20 @@ Email: <a href="mailto:veya.dailylife@gmail.com">veya.dailylife@gmail.com</a></p
 <p>We keep personal data only as long as needed for the purposes in this policy, unless a longer period is required by law.</p>
 <ul>
   <li>Data on your device remains until you delete it, clear it, uninstall the app, or finish account deletion</li>
-  <li>Uninstalling the app does not by itself delete private iCloud copies, a public username, an invite claim, or the testing token record</li>
+  <li>Uninstalling the app does not by itself delete private iCloud copies, a public username, or the records on Veya’s server, and it does not cancel a subscription</li>
+  <li>Deleted notes and reminders stay in Recently Deleted for up to 30 days, or until you delete them there</li>
   <li>Private iCloud data remains until you delete it in Veya, use Delete account, or remove it through your iCloud settings</li>
   <li>A public username remains until you remove it or Delete account removes it</li>
-  <li>Legacy testing token counters from earlier builds remain in public iCloud until Delete account removes them. The migrated app no longer uses or updates these records. New cloud usage records are held by Veya’s Railway backend.</li>
-  <li>This account’s invite claim remains until Delete account removes it</li>
+  <li>An invite claim and usage counters from our private beta remain in public iCloud until Delete account removes them</li>
+  <li>After Delete account, a count of the cloud AI use from the current day stays on Veya’s server under a scrambled code until that day’s allowance resets (at most 24 hours), so the daily allowance can’t be restarted by deleting and signing in again</li>
   <li>A friend link you made remains until you remove or block that friend, or Delete account removes it. Invites you sent remain until Delete account removes them; invites sent from an earlier test build may need an email to us to remove</li>
   <li>Your presence on a shared note (your @username, page, and time) is removed when you close the note. If the app stops first, others stop seeing you after about 35 seconds, and the small record stays in the owner's iCloud until you next open and close that note, or leave it</li>
   <li>Live collaboration messages are not stored by Veya's server</li>
   <li>A shared list or note stays with the person who shared it. When they stop sharing, or you leave, it is removed from your devices</li>
   <li>A Quick Rem voice memory remains until you delete that memory or delete the library or account. A Quick Rem recording you turn into a reminder, and a chat recording, are deleted after transcription</li>
-  <li>Turning cloud assistance off stops new requests. It does not delete content Google has already received. How long Gemini keeps that content is governed by Gemini’s terms for the account we use. Veya cannot promise that the retention period is zero.</li>
-  <li>Server account and usage records remain until server account deletion succeeds. Gateway sessions expire after seven days; expiry alone does not delete the account. The backend keeps technical anti-replay and rate-limit records for abuse prevention. It does not store request content or generated replies in the account ledger.</li>
+  <li>Turning cloud assistance off stops new requests. It does not delete content OpenAI has already received. OpenAI may keep that content for up to 30 days, or longer in the cases described in section 9.</li>
+  <li>Account, plan, and allowance records on Veya’s server remain until Delete account removes them. Your sign-in with the server ends after 90 days without use; that alone does not delete the account. Records that prevent abuse are deleted within about a day. The server does not store the content of requests or replies</li>
+  <li>If you used a Veya Lifetime key, a scrambled record that the key was used stays after you delete your account, so the key can’t be used again</li>
   <li>Support emails you send us are kept as long as needed to answer and to keep a record of the request</li>
 </ul>
 <p>If iCloud is offline, or a deletion fails, the app says the work is still waiting or needs a retry. It does not describe an unfinished deletion as complete. Sign-in stays on the device when a retry still needs it.</p>
@@ -387,8 +553,9 @@ Email: <a href="mailto:veya.dailylife@gmail.com">veya.dailylife@gmail.com</a></p
 <p>You can:</p>
 <ul>
   <li>Use Veya without cloud assistance</li>
-  <li>Turn cloud assistance, and separately photo understanding, on or off in Profile → Intelligence</li>
+  <li>Turn cloud assistance on or off in Profile → Intelligence</li>
   <li>Deny or revoke camera, microphone, speech recognition, photos, calendar, reminders, location, and notification access in iOS Settings</li>
+  <li>Manage or cancel a subscription in Settings → your name → Subscriptions</li>
   <li>Turn iCloud sync off. Existing iCloud copies remain until you delete them.</li>
   <li>Export your Veya data from Profile before you delete anything</li>
   <li>Delete a voice memory, a list, a reminder, or other items in the app</li>
@@ -396,8 +563,8 @@ Email: <a href="mailto:veya.dailylife@gmail.com">veya.dailylife@gmail.com</a></p
   <li>Remove or block a friend in Profile → Friends; change what someone can do, remove them, stop sharing, or leave a shared item from its Manage sharing screen</li>
   <li>Delete the Veya account from Profile</li>
 </ul>
-<p>Delete account is separate from Sign out, Clear data on this iPhone, and Delete all saved data. It attempts to remove your friend links, the invites you sent from this device, your invite and friend notifications, and your place on lists and notes others shared with you; then the private library (which also ends the shares you own), local media, preferences, widget snapshot, notifications, Live Activities, alarms, the public username, the testing token record, this account’s invite access, and the saved mascot preference, and the backend’s account, session, and usage records.</p>
-<p>Delete account does not delete your Apple ID. It does not, by itself, delete items in Apple Calendar or Apple Reminders. Veya’s backend attempts to revoke Sign in with Apple using the encrypted refresh token saved during sign-in. If no usable token is available or the request fails, the app reports revocation as unfinished. Backend deletion waits while other account cleanup needs a retry. You can stop Veya’s access yourself in iOS Settings → your name → Sign in with Apple → Veya → Stop Using Apple ID. That does not delete your Apple ID.</p>
+<p>Delete account is separate from Sign out, Clear data on this iPhone, and Delete all saved data. It attempts to remove your friend links, the invites you sent from this device, your invite and friend notifications, and your place on lists and notes others shared with you; then the private library (which also ends the shares you own), local media, preferences, widget snapshot, notifications, Live Activities, alarms, the public username, any beta records, the saved companion look, and the account, session, plan, and allowance records on Veya’s server.</p>
+<p>Delete account does not delete your Apple ID and does not cancel an App Store subscription. It does not, by itself, delete items in Apple Calendar or Apple Reminders. Veya’s server attempts to revoke Sign in with Apple using the encrypted refresh token saved during sign-in. If no usable token is available or the request fails, the app reports revocation as unfinished. Server deletion waits while other account cleanup needs a retry. You can stop Veya’s access yourself in iOS Settings → your name → Sign in with Apple → Veya → Stop Using Apple ID. That does not delete your Apple ID.</p>
 <h3 id="privacy-22">22. Your Rights</h3>
 <p>Depending on where you live, you may have the right to access, correct, export, or delete personal information, to withdraw consent, to object to or restrict certain processing, and to complain to a privacy regulator.</p>
 <p>If you are in Thailand, these rights come from the Personal Data Protection Act B.E. 2562 (2019). You may also complain to the Office of the Personal Data Protection Committee (PDPC). We answer requests within 30 days, as the PDPA requires.</p>
@@ -406,16 +573,178 @@ Email: <a href="mailto:veya.dailylife@gmail.com">veya.dailylife@gmail.com</a></p
 <p>This policy does not limit rights that applicable law does not allow us to limit.</p>
 <h3 id="privacy-23">23. Children</h3>
 <p>Veya is not directed to children under 16. We do not knowingly collect personal information from children under 16. If you believe a child under 16 has used Veya, email us and we will help delete the Veya data associated with that use.</p>
-<p>Cloud assistance in this beta additionally requires a confirmation that the person is 18 or older.</p>
-<p>In Thailand, a person under 20 is a minor. Where the PDPA requires a parent's or guardian's consent for a minor, the minor should use features that rely on consent, such as cloud assistance, only with that consent.</p>
+<p>Cloud assistance additionally requires a confirmation that the person is 18 or older.</p>
+<p>In Thailand, a person under 20 is a minor. Where the PDPA requires a parent's or guardian's consent for a minor, the minor should use features that rely on consent only with that consent.</p>
 <h3 id="privacy-24">24. Changes to This Policy</h3>
 <p>We may update this policy from time to time. The effective date at the top will change when we do. If a change materially affects cloud processing, or sends content to a new provider, the app will ask for consent again before sending new cloud requests.</p>
 <h3 id="privacy-25">25. Contact</h3>
 <p>Privacy questions and deletion requests:</p>
 <p>Thanaporn Puknoun<br>
-Email: <a href="mailto:veya.dailylife@gmail.com">veya.dailylife@gmail.com</a></p>
+Email: <a href="mailto:veya.dailylife@gmail.com">veya.dailylife@gmail.com</a></p></div></div>
 </section>
 </main>
-<footer>© 2026 Vivittachai Prempree. All rights reserved. Veya is published by Thanaporn Puknoun.</footer>
+
+<footer class="stage end" data-scene="peek"><canvas aria-hidden="true"></canvas>
+  <p>© 2026 Vivittachai Prempree. All rights reserved. Veya is published by Thanaporn Puknoun.</p>
+  <p>This page has no ads and no trackers. It is hosted on GitHub.</p>
+</footer>
+<script>
+{
+// Veya's halftone: one still grid of flat dots. Everything on it (the logo, Veya, the pictures)
+// moves under the dots, so they swell and shrink instead of sliding. No libraries, no requests.
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), dark = matchMedia('(prefers-color-scheme: dark)');
+const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FRAG = `precision highp float;
+uniform vec2 res; uniform float dpr,t,pitch,scene,form,solid,size,tilt,lid,happy,edge; uniform vec2 at,look,squash,bob,gOff;
+uniform vec4 box; uniform float gForm; uniform vec3 touch; uniform vec4 waves[5]; uniform sampler2D art;
+uniform vec3 rest,ink,ink2,ground,lite,mid,deep,eye,shine;
+float hash(vec2 p){p=fract(p*vec2(.1271,.3117));p+=dot(p,p+34.23);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}
+float rbox(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+float has(float d,float w){return 1.-smoothstep(-w,w,d);}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,res.y*dpr-gl_FragCoord.y)/dpr;
+  vec2 c=(floor(p/pitch)+.5)*pitch; float d=length(p-c);
+  float n=noise(c/210.+vec2(t*.03,t*.018))*.62+noise(c/86.+vec2(-t*.045,t*.035))*.38;
+  float level=.06+.3*smoothstep(.45,.9,n); vec3 col=rest;
+  if(touch.z>.001){vec2 q=c-touch.xy;level+=touch.z*.55*exp(-dot(q,q)/9000.);}
+  float ring=0.;
+  for(int i=0;i<5;i++){float age=waves[i].z;if(age<0.||age>2.2)continue;
+    float off=length(c-waves[i].xy)-age*waves[i].w,f=1.-age/2.2;ring=max(ring,exp(-off*off/2400.)*f*f);}
+  level+=ring*.8; if(ring>.08)col=mix(rest,ink,min(1.,ring*2.5));
+  if(box.z>0.){
+    vec2 u=(c-bob-box.xy)/box.zw, m=box.xy+box.zw*.5;
+    float reach=length(box.zw)*.5, band=reach*.4, front=form*(reach+band), swell=clamp((front-length(c-m))/band,0.,1.);
+    if(u.x>0.&&u.y>0.&&u.x<1.&&u.y<1.){float v=texture2D(art,u).r*swell*(1.-solid);
+      if(v>.02){level=max(level*(1.-v),v*(1.02+ring*.35));col=ink;}}
+    vec2 w=u-gOff; if(scene>1.5&&w.x>0.&&w.y>0.&&w.x<1.&&w.y<1.){float v=texture2D(art,w).g*gForm;
+      if(v>.02){level=max(level*(1.-v),v*(1.02+ring*.35));col=ink2;}}
+  }
+  if(size>0.){
+    vec2 q=c-at; float cs=cos(tilt),sn=sin(tilt); q=vec2(cs*q.x+sn*q.y,-sn*q.x+cs*q.y)/(size*squash);
+    float s=rbox(q,vec2(.5),.38), body=smoothstep(.035,-.075,s);
+    if(body>.01){
+      float light=dot(q,vec2(.62,.78));
+      vec3 k=light<0.?mix(mid,lite,smoothstep(0.,.42,-light)):mix(mid,deep,smoothstep(0.,.5,light));
+      level=max(level*(1.-body),body*(1.02+.12*smoothstep(-.3,.5,light)+ring*.3)); col=k;
+    }
+  }
+  if(edge>0.){float top=1.-smoothstep(0.,edge,c.y),bot=1.-smoothstep(0.,edge,res.y-c.y),v=max(top,bot);
+    v=v*1.5; if(v>.02&&v>level*.55){level=max(v,0.);col=ground;}}
+  float r=pitch*.5*level, m=1.-smoothstep(r-.6/dpr,r+.6/dpr,d);
+  vec4 o=vec4(col*m,m);
+  if(size>0.){ // eyes and sparkle are solid, as in the app
+    vec2 q=p-at; float cs=cos(tilt),sn=sin(tilt); q=vec2(cs*q.x+sn*q.y,-sn*q.x+cs*q.y)/(size*squash); float w=.8/size/dpr;
+    vec2 e=q-look; e.x=abs(e.x)-.115; e.y-=.015; vec2 h=e-vec2(0.,.03);
+    float open=has(rbox(e,vec2(.04,.118),.04),w)*step(-.12+.24*lid,e.y), arc=abs(atan(h.x,-h.y));
+    float smile=max(has(abs(length(h)-.055)-.017,w)*step(arc,1.2),has(length(vec2(abs(h.x),h.y)-vec2(.0513,-.0199))-.017,w));
+    o=mix(o,vec4(eye,1.),mix(open,smile,happy));
+    vec2 g=abs(q-look*.45-vec2(.265,-.275))/.085; float star=has((pow(g.x,.6)+pow(g.y,.6)-1.)*.05,w); o=mix(o,vec4(shine,1.),star);
+  }
+  gl_FragColor=o;
+}`;
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const paint = () => dark.matches
+  ? { ground: hex('#171413'), rest: hex('#4a2a22'), veya: ['#ffae85', '#ef7a57', '#c94a3a'].map(hex), eye: hex('#1d0806'), word: hex('#ffd9c2') }
+  : { ground: hex('#faf5f0'), rest: hex('#f3c3ab'), veya: ['#f9a57d', '#e97354', '#c4473a'].map(hex), eye: hex('#3d0f0a'), word: hex('#d9654b') };
+// Pictures: red is the main shape, green the part that moves.
+const draw = {
+  chat(x) { x.fillStyle = '#f00'; x.beginPath(); x.roundRect(6, 12, 88, 62, 28); x.fill(); x.beginPath(); x.moveTo(24, 64); x.quadraticCurveTo(24, 84, 12, 92); x.quadraticCurveTo(38, 90, 50, 70); x.fill();
+    x.globalCompositeOperation = 'lighter'; x.fillStyle = '#0f0'; for (const c of [30, 50, 70]) { x.beginPath(); x.arc(c, 43, 7.4, 0, 7); x.fill(); } },
+  page(x) { x.fillStyle = '#f00'; x.beginPath(); x.roundRect(14, 4, 66, 90, 13); x.fill(); x.fillStyle = '#000'; for (const [y, w] of [[22, 42], [37, 42], [52, 30]]) { x.beginPath(); x.roundRect(26, y - 2.8, w, 5.6, 3); x.fill(); }
+    x.beginPath(); x.arc(74, 75, 23.5, 0, 7); x.fill(); x.fillStyle = '#0f0'; x.beginPath(); x.arc(74, 75, 19.5, 0, 7); x.fill(); x.strokeStyle = '#000'; x.lineWidth = 5.4; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(65, 75.5); x.lineTo(71.5, 82); x.lineTo(83.5, 68.5); x.stroke(); },
+  lock(x) { x.fillStyle = '#f00'; x.beginPath(); x.roundRect(14, 44, 72, 52, 16); x.fill(); x.fillStyle = '#000'; x.beginPath(); x.arc(50, 65, 7, 0, 7); x.fill(); x.beginPath(); x.roundRect(46.6, 66, 6.8, 17, 3.4); x.fill();
+    x.globalCompositeOperation = 'lighter'; x.strokeStyle = '#0f0'; x.lineWidth = 11; x.beginPath(); x.moveTo(29, 44); x.lineTo(29, 31); x.arc(50, 31, 21, Math.PI, 0); x.lineTo(71, 44); x.stroke(); }
+};
+const SCENES = { veya: 1, peek: 1, chat: 2, page: 3, lock: 4 };
+const spring = (x, bounce = .5) => x <= 0 ? 0 : 1 - Math.exp(-6 * x) * Math.cos(x * 11 * bounce);
+
+class Stage {
+  constructor(el) {
+    this.el = el; this.kind = el.dataset.scene; this.cv = el.querySelector('canvas'); this.img = el.querySelector('.mark img');
+    const gl = this.gl = this.cv.getContext('webgl', { premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' }); if (!gl) return;
+    const pr = gl.createProgram(); for (const [k, s] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(pr, o); }
+    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn('dots', gl.getProgramInfoLog(pr)); return; }
+    gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0);
+    const cache = {}; this.u = n => cache[n] ??= gl.getUniformLocation(pr, n);
+    this.waves = []; this.touch = { x: 0, y: 0, z: 0, want: 0 }; this.look = [0, 0]; this.aim = [0, 0]; this.joy = -9; this.born = null; this.ready = true; this.seen = false;
+    if (this.img) el.classList.add('on');
+    this.loadArt(); this.size(); if (this.img) { this.born = performance.now() / 1000; this.start(); } else new IntersectionObserver(([e], io) => { if (e.isIntersecting) { this.born = performance.now() / 1000; io.disconnect(); this.start(); wake(); } }, { threshold: Math.min(.35, .35 * innerHeight / Math.max(1, el.offsetHeight)) }).observe(el);
+    new ResizeObserver(() => this.size()).observe(el);
+    new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; if (this.seen) wake(); }, { rootMargin: '40px' }).observe(el);
+    el.addEventListener('pointermove', e => { const [x, y] = this.spot(e); Object.assign(this.touch, { x, y, want: 1 }); this.aimAt(x, y); });
+    for (const n of ['pointerleave', 'pointercancel', 'pointerup']) el.addEventListener(n, e => { if (n !== 'pointerup' || e.pointerType !== 'mouse') { this.touch.want = 0; } if (n === 'pointerleave') this.aim = [0, 0]; });
+    el.addEventListener('click', e => { if (calm.matches || e.target.closest('a')) return; const [x, y] = this.spot(e); this.wave(x, y); if (this.body && Math.hypot(x - this.body.x, y - this.body.y) < this.body.s * .55) this.joy = performance.now() / 1000; });
+  }
+  spot(e) { const r = this.cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  aimAt(x, y) { if (!this.body) return; const dx = x - this.body.x, dy = y - this.body.y, l = Math.hypot(dx, dy) || 1, k = Math.min(1, l / 260); this.aim = [dx / l * k * .1, dy / l * k * .085]; }
+  wave(x, y, delay = 0) { this.waves.push({ x, y, at: performance.now() / 1000 + delay }); this.waves = this.waves.slice(-5); wake(); }
+  start() { const m = this.mid; this.wave(m[0], m[1]); if (this.kind === 'lock') this.wave(m[0], m[1], 1.32); if (this.kind === 'page') this.wave(this.box[0] + this.box[2] * .74, this.box[1] + this.box[3] * .75, 1.15); }
+  loadArt() {
+    const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+    const send = () => { const gl = this.gl; gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); wake(); };
+    if (draw[this.kind]) { c.width = c.height = 256; x.scale(2.56, 2.56); draw[this.kind](x); send(); return; }
+    // The logo in the same rounded lettering the app uses, matching where the picture's letters sit.
+    c.width = 640; c.height = 261; if (this.img) { x.fillStyle = '#f00'; x.font = `900 240px ${getComputedStyle(document.documentElement).getPropertyValue('--round')}`; const go = () => { x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, 640, 261); x.drawImage(this.img, 0, 0, 640, 261);
+      const d = x.getImageData(0, 0, 640, 261); for (let i = 0; i < d.data.length; i += 4) { const on = d.data[i + 3] > 215 ? 255 : 0; d.data[i] = on; d.data[i + 1] = d.data[i + 2] = 0; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); send(); };
+      const safe = () => { try { go(); } catch { x.clearRect(0, 0, 640, 261); x.textAlign = 'center'; x.fillText('veya', 320, 160, 600); send(); } };
+      this.img.complete && this.img.naturalWidth ? safe() : this.img.addEventListener('load', safe); this.img.addEventListener('load', safe); } else send();
+  }
+  size() {
+    const w = this.el.clientWidth, h = this.el.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2.5); this.w = w; this.h = h; this.dpr = dpr; this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr);
+    this.gl.viewport(0, 0, this.cv.width, this.cv.height); this.body = null; this.box = [0, 0, 0, 0]; const base = this.el.getBoundingClientRect();
+    if (this.kind === 'veya') { const foot = this.el.querySelector('.lead').getBoundingClientRect().bottom - base.top + 34, s = Math.min(Math.max(w * .46, 330), 660, Math.max(220, (h - 118 - foot) / .66)); this.body = { x: w / 2, y: Math.min(Math.max(foot + s * .5, h - s * .32), h - 118 - s * .16), s };
+      const mk = this.el.querySelector('.mark').getBoundingClientRect(); this.box = [mk.left - base.left, mk.top - base.top, mk.width, mk.height]; this.pitch = Math.max(5, Math.min(9, w / 150)); }
+    else if (this.kind === 'peek') { const s = Math.min(300, w * .66); this.body = { x: w / 2, y: h - 92 - s * .17, s }; this.pitch = Math.max(5, Math.min(7.5, w / 150)); }
+    else { const wide = w > 700, s = wide ? Math.min(h * .66, w * .38, 480) : Math.min(w * .7, h * .38), cx = wide ? Math.min(w * .74, w / 2 + 330) : w / 2, cy = wide ? h / 2 : 116 + s / 2; this.box = [cx - s / 2, cy - s / 2, s, s]; this.pitch = Math.max(6, Math.min(9, w / 150)); }
+    this.mid = this.body && this.kind === 'peek' ? [this.body.x, this.body.y] : [this.box[0] + this.box[2] / 2, this.box[1] + this.box[3] / 2]; wake();
+  }
+  frame(now) {
+    const { gl, u } = this, c = paint(), still = calm.matches, age = still ? 9 : this.born == null ? 0 : now - this.born, f = (n, ...v) => gl[`uniform${v.length}f`](u(n), ...v);
+    this.touch.z += (this.touch.want * (still ? 0 : 1) - this.touch.z) * .12; for (const i of [0, 1]) this.look[i] += ((still ? 0 : this.aim[i]) - this.look[i]) * .09;
+    f('res', this.w, this.h); f('dpr', this.dpr); f('t', still ? 4 : now % 4000); f('pitch', this.pitch); f('scene', SCENES[this.kind]); f('touch', this.touch.x, this.touch.y, this.touch.z); f('box', ...this.box); f('ground', ...c.ground);
+    this.waves = this.waves.filter(w => now - w.at < 2.4); gl.uniform4fv(u('waves'), Array.from({ length: 5 }, (_, i) => { const w = this.waves[i]; return w ? [w.x, w.y, now - w.at, Math.max(430, this.h * .62)] : [0, 0, -1, 1]; }).flat());
+    let form = still ? 1 : Math.min(1, 1 - (1 - Math.min(1, age / .95)) ** 3), solid = 0, gForm = 0, gOff = [0, 0], bob = [0, 0], size = 0;
+    if (this.img) {
+      const puffed = age > .75; this.el.classList.toggle('puffed', puffed); solid = puffed ? Math.min(1, (age - .75) / .45) : 0;
+      const away = still ? 0 : Math.min(1, Math.max(0, (scrollY - 40) / 190)); solid *= 1 - away; this.img.style.setProperty('--solid', solid.toFixed(3)); form = form * (1 - Math.max(0, scrollY - 260) / 420);
+    }
+    if (this.body) {
+      const b = this.body, j = now - this.joy, rise = still ? 1 : spring((age - .15) * .8, .55), hop = j < .9 && j > 0 ? Math.sin(j / .9 * Math.PI) : 0, breath = still ? 0 : Math.sin(now * 1.7) * .006, sq = hop * .05 + breath - (j > .9 ? Math.exp(-(j - .9) * 6) * Math.cos((j - .9) * 16) * .05 : 0);
+      size = b.s; f('at', b.x + this.look[0] * b.s * .25, b.y + (1 - rise) * b.s * 1.1 - hop * b.s * .07); f('squash', 1 - sq * .7, 1 + sq); f('tilt', this.look[0] * .55); f('look', ...this.look);
+      const beat = (now + (this.kind === 'peek' ? 2 : 0)) % 4.7, lid = !still && beat < .2 ? Math.sin(beat / .2 * Math.PI) : 0; f('lid', lid); f('happy', this.kind === 'peek' && still ? 1 : j > 0 && j < 1.7 || (this.kind === 'peek' && age > .9 && age < 2.8) ? 1 : 0);
+      if (!still && !this.touch.want && now > (this.glance || 0)) { this.glance = now + 2.6 + Math.random() * 3; this.aim = Math.random() < .45 ? [0, 0] : [(Math.random() - .5) * .17, (Math.random() - .6) * .09]; }
+      f('lite', ...c.veya[0]); f('mid', ...c.veya[1]); f('deep', ...c.veya[2]); f('eye', ...c.eye); f('shine', ...hex('#fff6ee')); f('rest', ...c.rest); f('ink', ...c.word); f('ink2', ...c.word); f('edge', 0);
+    } else {
+      bob = still ? [0, 0] : [Math.sin(now * .7) * 5, Math.sin(now * .9 + 1) * 7]; f('edge', 104);
+      const tone = { chat: ['#f7a985', '#6e1f14', '#fff1e6'], page: ['#d05b4b', '#ffe9da', '#ffb58d'], lock: ['#5d2620', '#f4926a', '#ffc7a6'] }[this.kind].map(hex); f('rest', ...tone[0]); f('ink', ...tone[1]); f('ink2', ...tone[2]);
+      if (this.kind === 'chat') { gForm = still ? 1 : Math.min(1, Math.max(0, (age - .7) / .3)); gOff = [0, still ? 0 : -Math.max(0, Math.sin(now * 3)) * .035]; }
+      if (this.kind === 'page') { gForm = still ? 1 : spring(age - 1.1, .7); }
+      if (this.kind === 'lock') { gForm = still ? 1 : Math.min(1, age / .6); gOff = [0, still ? .0 : -.13 * (1 - spring((age - 1.15) * 1.7, .35))]; }
+    }
+    f('form', form); f('solid', solid); f('gForm', gForm); f('gOff', ...gOff); f('bob', ...bob); f('size', size); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+}
+let running = false, stages = [];
+const tick = ms => { const on = stages.filter(s => s.seen); for (const s of on) s.frame(ms / 1000); if (on.length && !calm.matches) requestAnimationFrame(tick); else running = false; };
+const wake = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+stages = [...document.querySelectorAll('.stage')].map(el => new Stage(el)).filter(s => s.ready);
+for (const m of [calm, dark]) m.addEventListener('change', wake); addEventListener('scroll', wake, { passive: true });
+
+// Where you are: the capsule names the part, and the dot beside a section swells.
+const parts = [...document.querySelectorAll('main > section')], tabs = [...document.querySelectorAll('.bar a')], heads = [...document.querySelectorAll('.text h3')];
+const links = new Map([...document.querySelectorAll('.toc a')].map(a => [a.hash.slice(1), a])); let was = null, due = false;
+const mark = (el, on) => on ? el?.setAttribute('aria-current', 'true') : el?.removeAttribute('aria-current');
+const place = () => { due = false; const line = innerHeight * .35, part = parts.findLastIndex(s => s.getBoundingClientRect().top < line); tabs.forEach((t, i) => mark(t, i === part));
+  const inside = part >= 0 && heads.filter(h => parts[part].contains(h)), h = inside && (inside.findLast(h => h.getBoundingClientRect().top < line) || null), a = (h && links.get(h.id)) || null; if (a !== was) { mark(was, false); mark(a, true); was = a; if (a && innerWidth >= 900) { const b = a.closest('.toc'); b.scrollTop = a.offsetTop - b.offsetTop - b.clientHeight / 2; } } };
+addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(place); } }, { passive: true }); addEventListener('resize', place); place();
+const fold = matchMedia('(min-width:900px)'), books = document.querySelectorAll('.toc'), open = () => books.forEach(b => b.open = fold.matches); fold.addEventListener('change', open); open();
+books.forEach(b => b.addEventListener('click', e => { if (e.target.closest('a') && !fold.matches) b.open = false; }));
+// A link straight to #privacy lands there at once; only later jumps glide.
+addEventListener('load', () => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); setTimeout(() => document.documentElement.classList.add('ready'), 300); });
+}
+
+</script>
 </body>
 </html>
